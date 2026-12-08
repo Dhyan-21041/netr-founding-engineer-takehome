@@ -1,5 +1,11 @@
 # Part 1: Zepto groundwork
 
+## Rate-limit diagnosis and recovery
+
+The energy-drink runs reached 6 and 11 successful pages respectively before the reported 429s. In the latest run, successful page timestamps span about 38 seconds. Neither run saved the failing response headers or an explicit quota scope. The available evidence cannot attribute the limit to IP, account, or session. A later success after waiting would establish recovery, but would still leave the quota scope unknown. A provider-reported quota scope or server-side rate-limit logs would resolve the attribution more directly.
+
+The collector now saves resumable checkpoints and observes a persisted cooldown on 429. The latest legacy energy-drink page points to zero-based page 11, after 320 saved placements. The historical notes below describe the earlier collector.
+
 ## Status
 
 Latest collection update: a fresh energy-drink run reached 320 placements in 11 pages before another HTTP 429, even with three seconds between pages. Collection stopped on that response; the run is incomplete. The user accepted using the broader Koramangala context, but 5th Block and postcode 560095 remain unverified and the output explicitly says so. The four previously completed runs and the new partial run are preserved under `data/zepto_private/current/`; `data/zepto_part1_partial.csv` combines their 1,300 grid placements. It is not a submission-ready data set and includes the incomplete energy-drink run. JSON response redaction is based on key names only and must be reviewed before any sharing.
