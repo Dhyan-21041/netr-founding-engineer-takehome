@@ -1,0 +1,1087 @@
+{
+  "currentPage": 0,
+  "pageProductCount": 30,
+  "totalProductCount": 295,
+  "hasReachedEnd": false,
+  "nextPageParams": {
+    "filterMode": 1,
+    "pageNumber": 1
+  },
+  "layout": [
+    {
+      "widgetName": "SEARCHED_PRODUCTS_0",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 0,
+                "productResponse": {
+                  "product": {
+                    "name": "RiteBite Max Protein 10g Protein Bar Choco Almond",
+                    "brand": "Max Protein"
+                  },
+                  "productVariant": {
+                    "id": "1fdab57d-5b36-400d-9e71-98728e53de84"
+                  },
+                  "discountedSellingPrice": 7800,
+                  "outOfStock": false,
+                  "availableQuantity": 33,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 1,
+                "productResponse": {
+                  "product": {
+                    "name": "RiteBite Max Protein 10g Protein Bar Choco Almond Combo",
+                    "brand": "Max Protein"
+                  },
+                  "productVariant": {
+                    "id": "7a829b12-e02a-4141-87e3-eeaf1bd132fb"
+                  },
+                  "discountedSellingPrice": 15400,
+                  "outOfStock": false,
+                  "availableQuantity": 16,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 2,
+                "productResponse": {
+                  "product": {
+                    "name": "RiteBite Max Protein 10g Protein Bar Choco Berry",
+                    "brand": "Max Protein"
+                  },
+                  "productVariant": {
+                    "id": "394ca5f9-eab1-4755-a28a-fa4c45041538"
+                  },
+                  "discountedSellingPrice": 7800,
+                  "outOfStock": false,
+                  "availableQuantity": 25,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "widgetName": "SEARCHED_PRODUCTS_3",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 3,
+                "productResponse": {
+                  "product": {
+                    "name": "SuperYou 20g Protein Mega Wafer Bar | Cranberry Crunch",
+                    "brand": "Superyou"
+                  },
+                  "productVariant": {
+                    "id": "911eb001-42d7-44fa-ae5e-0a06fda536a6"
+                  },
+                  "discountedSellingPrice": 11500,
+                  "outOfStock": false,
+                  "availableQuantity": 8,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 4,
+                "productResponse": {
+                  "product": {
+                    "name": "Yoga Bar 5g Protein Bar, Dark Chocolate & Cranberry, Dates, Protein Blend, Cashew, Dark Chocolate",
+                    "brand": "Yoga Bar"
+                  },
+                  "productVariant": {
+                    "id": "2a255935-a8b8-4218-812a-5cc6e5b5a5da"
+                  },
+                  "discountedSellingPrice": 2600,
+                  "outOfStock": false,
+                  "availableQuantity": 11,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 5,
+                "productResponse": {
+                  "product": {
+                    "name": "GNC Protein Wafer Bar - Peanut Butter | 10g Whey Protein",
+                    "brand": "GNC"
+                  },
+                  "productVariant": {
+                    "id": "85571d7f-62b0-462b-9f5e-a64e6052dacb"
+                  },
+                  "discountedSellingPrice": 8000,
+                  "outOfStock": false,
+                  "availableQuantity": 1,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "widgetName": "SEARCHED_PRODUCTS_6",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 6,
+                "productResponse": {
+                  "product": {
+                    "name": "Phab Choco Truffle Millet Wafer - 10g Protein",
+                    "brand": "Phab"
+                  },
+                  "productVariant": {
+                    "id": "7bdeb87c-ea89-49de-bf19-d17bb23dcf6a"
+                  },
+                  "discountedSellingPrice": 5400,
+                  "outOfStock": false,
+                  "availableQuantity": 2,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 7,
+                "productResponse": {
+                  "product": {
+                    "name": "SuperYou 10g Protein Wafer Bar - Chocolate (Made with Atta & Jowar. No Added Sugar. No Trans Fat.)",
+                    "brand": "Superyou"
+                  },
+                  "productVariant": {
+                    "id": "1c3d120e-ea87-4c41-9e25-4ffd35c4f2ee"
+                  },
+                  "discountedSellingPrice": 6300,
+                  "outOfStock": false,
+                  "availableQuantity": 26,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 8,
+                "productResponse": {
+                  "product": {
+                    "name": "Phab Lemon Pie Millet Wafer Bar | 10 g Protein Wafer",
+                    "brand": "Phab"
+                  },
+                  "productVariant": {
+                    "id": "9f3a4745-1536-4077-b982-ab7e457a69e7"
+                  },
+                  "discountedSellingPrice": 5300,
+                  "outOfStock": false,
+                  "availableQuantity": 2,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "widgetName": "SEARCHED_PRODUCTS_9",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 9,
+                "productResponse": {
+                  "product": {
+                    "name": "Yoga Bar Chocolate Chunk Multigrain Energy Bar, With Millets, Chocolate, Almonds, High Dietary Fibre",
+                    "brand": "Yoga Bar"
+                  },
+                  "productVariant": {
+                    "id": "9312fbbd-00f6-4429-81aa-dcd3e66e1c19"
+                  },
+                  "discountedSellingPrice": 5200,
+                  "outOfStock": false,
+                  "availableQuantity": 17,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 10,
+                "productResponse": {
+                  "product": {
+                    "name": "RiteBite Max Protein 10g Protein Bar Choco Berry Combo",
+                    "brand": "Max Protein"
+                  },
+                  "productVariant": {
+                    "id": "84763d03-e695-4b20-9a45-253a4130b122"
+                  },
+                  "discountedSellingPrice": 15400,
+                  "outOfStock": false,
+                  "availableQuantity": 12,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 11,
+                "productResponse": {
+                  "product": {
+                    "name": "Yoga Bar Breakfast Protein Bar Dark Chocolate, 4g Protein, 17g Whole Grain, Fibre Rich, Millets,Oats",
+                    "brand": "Yoga Bar"
+                  },
+                  "productVariant": {
+                    "id": "ef701555-881a-458d-ba50-885fee4f3984"
+                  },
+                  "discountedSellingPrice": 4700,
+                  "outOfStock": false,
+                  "availableQuantity": 7,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "widgetName": "SEARCHED_PRODUCTS_12",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 12,
+                "productResponse": {
+                  "product": {
+                    "name": "SuperYou 20g Protein Mega Wafer Bar | Nutty Chocolate",
+                    "brand": "Superyou"
+                  },
+                  "productVariant": {
+                    "id": "9b7150b5-b6b7-4608-a881-22bb29b2521b"
+                  },
+                  "discountedSellingPrice": 11400,
+                  "outOfStock": false,
+                  "availableQuantity": 12,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 13,
+                "productResponse": {
+                  "product": {
+                    "name": "Yoga Bar Protein Wafer with 10g Protein | Strawberry Pop | 0% Maida",
+                    "brand": "Yoga Bar"
+                  },
+                  "productVariant": {
+                    "id": "639a50dc-3e63-425b-a1aa-27a6e00f1f3e"
+                  },
+                  "discountedSellingPrice": 4400,
+                  "outOfStock": false,
+                  "availableQuantity": 2,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {}
+                }
+              },
+              {
+                "position": 14,
+                "productResponse": {
+                  "product": {
+                    "name": "RiteBite Max Protein 10g Protein Bar Choco Classic",
+                    "brand": "Max Protein"
+                  },
+                  "productVariant": {
+                    "id": "4de79004-d3c1-463a-aedb-d8b824ae9846"
+                  },
+                  "discountedSellingPrice": 7800,
+                  "outOfStock": false,
+                  "availableQuantity": 3,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "widgetName": "SEARCHED_PRODUCTS_15",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 15,
+                "productResponse": {
+                  "product": {
+                    "name": "SuperYou 10g Protein Wafer Bar - Strawberry Creme (Made with Atta & Jowar. No Added Sugar.)",
+                    "brand": "Superyou"
+                  },
+                  "productVariant": {
+                    "id": "e7d222d4-5113-4db0-9181-8c44e9c2344c"
+                  },
+                  "discountedSellingPrice": 5800,
+                  "outOfStock": false,
+                  "availableQuantity": 6,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 16,
+                "productResponse": {
+                  "product": {
+                    "name": "GNC Protein Wafer Bar - Coffee | 10g Whey Protein",
+                    "brand": "GNC"
+                  },
+                  "productVariant": {
+                    "id": "e2840251-12e2-45e8-9a7a-15ab72ffb812"
+                  },
+                  "discountedSellingPrice": 8000,
+                  "outOfStock": false,
+                  "availableQuantity": 1,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 17,
+                "productResponse": {
+                  "product": {
+                    "name": "Yoga Bar Breakfast Protein Bar Apricot Fig, 6g Protein, Fiber Rich , Omega - 3, Millets, Almonds",
+                    "brand": "Yoga Bar"
+                  },
+                  "productVariant": {
+                    "id": "db61cff9-1187-49af-9371-02d906c596c8"
+                  },
+                  "discountedSellingPrice": 4600,
+                  "outOfStock": false,
+                  "availableQuantity": 48,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "widgetName": "SEARCHED_PRODUCTS_18",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 18,
+                "productResponse": {
+                  "product": {
+                    "name": "RiteBite Max Protein 30g Protein Bar Choco Almond",
+                    "brand": "Max Protein"
+                  },
+                  "productVariant": {
+                    "id": "81c278dd-99cc-4dad-b458-845b94c54fe2"
+                  },
+                  "discountedSellingPrice": 19500,
+                  "outOfStock": false,
+                  "availableQuantity": 5,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 19,
+                "productResponse": {
+                  "product": {
+                    "name": "RiteBite Max Protein 10g Protein Bar Choco Classic",
+                    "brand": "Max Protein"
+                  },
+                  "productVariant": {
+                    "id": "4de79004-d3c1-463a-aedb-d8b824ae9846"
+                  },
+                  "discountedSellingPrice": 7800,
+                  "outOfStock": false,
+                  "availableQuantity": 3,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 20,
+                "productResponse": {
+                  "product": {
+                    "name": "SuperYou 20g Protein Mega Wafer Bar | Kesar Pista Badam",
+                    "brand": "Superyou"
+                  },
+                  "productVariant": {
+                    "id": "16347470-1f41-43e0-8919-c8763c89a136"
+                  },
+                  "discountedSellingPrice": 11500,
+                  "outOfStock": false,
+                  "availableQuantity": 11,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "widgetName": "SEARCHED_PRODUCTS_21",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 21,
+                "productResponse": {
+                  "product": {
+                    "name": "SuperYou 20g Protein Mega Wafer Bar | Nutty Chocolate",
+                    "brand": "Superyou"
+                  },
+                  "productVariant": {
+                    "id": "9b7150b5-b6b7-4608-a881-22bb29b2521b"
+                  },
+                  "discountedSellingPrice": 11400,
+                  "outOfStock": false,
+                  "availableQuantity": 12,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 22,
+                "productResponse": {
+                  "product": {
+                    "name": "Phab 21g Protein Bar - Chocolate Brownie",
+                    "brand": "Phab"
+                  },
+                  "productVariant": {
+                    "id": "eec79d49-7879-4d92-9cbe-9c22bc9f31c0"
+                  },
+                  "discountedSellingPrice": 11200,
+                  "outOfStock": false,
+                  "availableQuantity": 3,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 23,
+                "productResponse": {
+                  "product": {
+                    "name": "RiteBite Peanut Butter 4g Protein Energy Bar",
+                    "brand": "Max Protein"
+                  },
+                  "productVariant": {
+                    "id": "44182107-9ef8-4e0f-b560-77ce0f10d512"
+                  },
+                  "discountedSellingPrice": 4400,
+                  "outOfStock": false,
+                  "availableQuantity": 5,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "widgetName": "SEARCHED_PRODUCTS_24",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 24,
+                "productResponse": {
+                  "product": {
+                    "name": "GNC Protein Wafer Bar - Chocolate | 10g Whey Protein",
+                    "brand": "GNC"
+                  },
+                  "productVariant": {
+                    "id": "646560a3-08dd-4ba5-a91a-c51df2bd015b"
+                  },
+                  "discountedSellingPrice": 8000,
+                  "outOfStock": false,
+                  "availableQuantity": 2,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 25,
+                "productResponse": {
+                  "product": {
+                    "name": "Yoga Bar 10g Protein Bar, Blueberry Blast, Date Sweetened, Raw Cold Pressed",
+                    "brand": "Yoga Bar"
+                  },
+                  "productVariant": {
+                    "id": "2689603e-ce88-4329-8040-1a4e1ff7a814"
+                  },
+                  "discountedSellingPrice": 5500,
+                  "outOfStock": false,
+                  "availableQuantity": 4,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 26,
+                "productResponse": {
+                  "product": {
+                    "name": "SuperYou 10g Protein Wafer Bar - Chocolate (Made with Atta & Jowar. No Added Sugar. No Trans Fat.)",
+                    "brand": "Superyou"
+                  },
+                  "productVariant": {
+                    "id": "1c3d120e-ea87-4c41-9e25-4ffd35c4f2ee"
+                  },
+                  "discountedSellingPrice": 6300,
+                  "outOfStock": false,
+                  "availableQuantity": 26,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "widgetName": "SEARCHED_PRODUCTS_27",
+      "data": {
+        "resolver": {
+          "data": {
+            "items": [
+              {
+                "position": 27,
+                "productResponse": {
+                  "product": {
+                    "name": "RiteBite Max Protein 30g Protein Bar Choco Almond",
+                    "brand": "Max Protein"
+                  },
+                  "productVariant": {
+                    "id": "81c278dd-99cc-4dad-b458-845b94c54fe2"
+                  },
+                  "discountedSellingPrice": 19500,
+                  "outOfStock": false,
+                  "availableQuantity": 5,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot3": [
+                      {
+                        "tagType": "ATTRIBUTE"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 28,
+                "productResponse": {
+                  "product": {
+                    "name": "Stroom Chocolate Protein Wafer Bar",
+                    "brand": "Stroom"
+                  },
+                  "productVariant": {
+                    "id": "fa72dae0-271c-481f-981c-96dbf46957f5"
+                  },
+                  "discountedSellingPrice": 4900,
+                  "outOfStock": false,
+                  "availableQuantity": 7,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot2": [
+                      {
+                        "tagType": "SPONSORED"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "position": 29,
+                "productResponse": {
+                  "product": {
+                    "name": "SuperYou Mini Choco Hazelnut Wafer Protein Bar",
+                    "brand": "Superyou"
+                  },
+                  "productVariant": {
+                    "id": "c77000d9-afc3-4a3b-adbd-a8b7173516a5"
+                  },
+                  "discountedSellingPrice": 3000,
+                  "outOfStock": false,
+                  "availableQuantity": 1,
+                  "storeId": "5ec071fd-78df-41f6-b3ae-7298d9f96a3d",
+                  "productCardTags": {
+                    "slot1": [
+                      {
+                        "tagType": "ACTIONABLE"
+                      }
+                    ],
+                    "slot3": [
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      },
+                      {
+                        "tagType": "HIGHLIGHTABLE"
+                      }
+                    ],
+                    "slot11": [
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      },
+                      {
+                        "tagType": "TEXTWITHICON"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

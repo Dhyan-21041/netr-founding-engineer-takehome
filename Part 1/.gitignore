@@ -1,0 +1,15 @@
+*
+!.gitignore
+!methodology.md
+!part1-search-results.csv
+!max-protein-focused-search-results.csv
+!app/
+app/*
+!app/zepto.py
+!app/zepto_browser_v1.py
+!app/zepto_location.py
+!app/zepto_recovery.py
+!app/zepto_capsolver.py
+!raw-samples/
+raw-samples/*
+!raw-samples/*.json
