@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from .zepto import FIELDS, RateLimited, extract_page, redact, retry_seconds, throttle_info
-from .zepto_recovery import atomic_write, locked_directory, new_state, next_number, restore, save
+from .zepto_recovery import atomic_write, locked_directory, new_state, next_number, publish, restore, save
 
 SEARCH_PATH = '/search-federator-service/api/v1/search'
 SEARCH_HOST = 'bff-gateway.zepto.com'
@@ -234,6 +234,8 @@ def accept_page(out, state, data, page):
 
 def collect(args, out):
     state = restore(out, args.address, args.keyword, FIELDS, extract_page) if args.resume else new_state(args.address, args.keyword)
+    if args.resume:
+        publish(out, state, FIELDS)
     if state['next_page'] is None:
         return
     save(out, state, FIELDS)

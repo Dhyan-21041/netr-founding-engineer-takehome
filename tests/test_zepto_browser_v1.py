@@ -1,3 +1,4 @@
+import csv
 import json
 import tempfile
 import unittest
@@ -71,6 +72,36 @@ class BrowserV1Tests(unittest.TestCase):
         self.assertEqual((status['pages'], status['rows']), (2, 2))
         self.assertEqual(parse_qs(urlsplit(request.call_args.args[0]).query)['pageNumber'], ['1'])
         self.assertNotIn('secret', (self.out / 'checkpoint.json').read_text())
+
+    def test_resume_continues_saved_page_without_repeating_prior_rows(self):
+        capture = (self.url, self.headers, page('first', 0, 3), 'selected')
+        self.args.max_pages = 1
+        with patch.object(v1, 'capture_browser', return_value=capture), self.assertRaises(RuntimeError):
+            v1.collect(self.args, self.out)
+        self.args.resume = True
+        self.args.max_pages = 10
+        with patch.object(v1, 'capture_browser', return_value=capture), \
+             patch.object(v1, 'request_page', return_value=page('second', 1, None)) as request, \
+             patch.object(v1.time, 'sleep'), patch.object(v1.time, 'time', return_value=10**12):
+            v1.collect(self.args, self.out)
+        self.assertEqual(parse_qs(urlsplit(request.call_args.args[0]).query)['pageNumber'], ['3'])
+        with (self.out / 'results.csv').open(newline='') as handle:
+            self.assertEqual([row['product'] for row in csv.DictReader(handle)], ['first', 'second'])
+        self.assertTrue(json.loads((self.out / 'status.json').read_text())['complete'])
+
+    def test_resume_rebuilds_outputs_after_completed_checkpoint(self):
+        capture = (self.url, self.headers, page('first', 0, None), 'selected')
+        with patch.object(v1, 'capture_browser', return_value=capture):
+            v1.collect(self.args, self.out)
+        (self.out / 'results.csv').write_text('stale')
+        (self.out / 'status.json').write_text('stale')
+        self.args.resume = True
+        with patch.object(v1, 'capture_browser') as browser:
+            v1.collect(self.args, self.out)
+        browser.assert_not_called()
+        with (self.out / 'results.csv').open(newline='') as handle:
+            self.assertEqual([row['product'] for row in csv.DictReader(handle)], ['first'])
+        self.assertTrue(json.loads((self.out / 'status.json').read_text())['complete'])
 
     def test_resume_rejects_changed_store_before_direct_request(self):
         capture = (self.url, self.headers, page('first', 0, 1), 'selected')

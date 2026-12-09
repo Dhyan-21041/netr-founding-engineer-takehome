@@ -1,6 +1,11 @@
 # Netr take-home: Zepto collector
 
-An experimental direct API collector for Part 1 of the Netr founding engineer take-home. It fetches Zepto search-result pages for a supplied keyword and location-specific session, then writes product placements to CSV. The assignment brief requests three Bengaluru locations and ten keywords; the current data collection is incomplete.
+Part 1 has two primary collector entry points for the same three-location, ten-keyword matrix:
+
+- **Logged-in capture:** `app/zepto.py` uses private headers captured from an existing authenticated browser session and calls the v3 search API. It does not perform login itself.
+- **Anonymous browser:** `app/zepto_browser_v1.py` opens a visible, logged-out Playwright browser to select a location and capture the initial v1 response, then requests subsequent pages directly.
+
+The modules `app/zepto_location.py`, `app/zepto_recovery.py`, and the optional `app/zepto_capsolver.py` support those two entry points. Keep their outputs and the private request capture separate. A new comparison across both methods is in progress; the earlier 30-run submission used the two methods at different locations, so it is not a complete head-to-head matrix.
 
 ## Requirements
 
@@ -27,6 +32,30 @@ python3 -m app.zepto --capture /path/to/private-request.txt \
 
 The collector selects the shortest suggested address containing every input term, resolves its coordinates, requests serving-store information, and constructs the search store headers. It stops if it cannot resolve a match or serviceable store. It records the chosen point in `location.json` and checks its identity and store context on resume; repeat the same `--address` when resuming. An area is not a unique delivery point: inspect the chosen description, and use a more specific address when necessary. Autocomplete, place details, and store lookup require a working session and make separate requests outside the search-page pacing mechanism.
 
+## Logged-in method used for the 9 December comparison
+
+This run reused an existing authenticated browser session. The collector did **not** open a browser, enter a username or password, perform login, or use Playwright. The user supplied a private text file containing copied browser `curl` commands; session cookies and request headers in that file are credentials and must remain private.
+
+1. **Prepare the captured request.** The supplied `data/zepto_private/request-capture.txt` contained several copied `curl` commands, which `app.zepto` cannot read directly as its header-template format. For this run, a one-off local Python script parsed those commands as text using `shlex` without executing them. It selected the last captured POST to `/user-search-service/api/v3/search` with a request body and cookie option, extracted its `-H` headers and `-b` cookie, omitted `Host` and `Content-Length`, rejected duplicate or malformed header names, and wrote `Header-Name: value` lines plus a `Cookie` line to `data/zepto_private/comparison-v3-capture.txt` with owner-only file permissions. The original capture was left intact. This extraction was a one-off preparation step, not functionality built into the collector. Do not put either file, their contents, or unreviewed responses in Git or a submission. An older capture had returned HTTP 401; the newly supplied capture worked initially.
+2. **Resolve the delivery point.** For each keyword, `--address` caused `app/zepto_location.py` to call autocomplete, choose the shortest suggestion containing every address term, look up its coordinates, and request serviceable stores. It replaced stale store-related headers with the returned store IDs, ETAs, and serviceability data. The selected suggestion and coordinates were written to the run's private `location.json`. Search and location lookup both reused the captured session; these location requests are outside search-page pacing. Suggestions identify points chosen by the code, not independently verified delivery addresses.
+3. **Request and process search pages.** `app/zepto.py` called `curl` with the session and resolved store headers, sending a POST with the keyword, page number, and `SHOW_ALL_RESULTS` mode to the v3 search endpoint. It followed `nextPageParams.pageNumber` until `hasReachedEnd`, checked the extracted product-card count against `pageProductCount`, and saved each accepted page's placements in the requested CSV schema. It preserved repeated placements, source positions and UTC page-processing timestamps. The collector used its default 10–15 second randomized spacing between search requests; this is not a verified Zepto rate limit.
+4. **Run sequentially.** A temporary operator script at `/private/tmp/netr_logged_batch.py` invoked `python3 -m app.zepto` once per keyword, one search at a time, in this order: Koramangala 5th Block, ITPL Main Road Whitefield, and Yelahanka New Town; within each location it used protein bar, peanut butter, greek yogurt, cold coffee, energy drink, dark chocolate, muesli, ice cream, chips, and paneer. Each output was stored under `data/zepto_private/comparison-20261209/logged-in/<location>/<keyword>/`. The script skipped completed searches, resumed existing incomplete directories, waited for the shared location-parent pacing state, and stopped on a collector error. This temporary script is an operational aid, not one of the two main code files or a committed batch feature.
+5. **Check context and recover.** The collector saved redacted page JSON, `results.csv`, `status.json`, and `checkpoint.json` after each accepted page. Its locks and atomic writes protect the saved state. It checks the resolved location identity and a hash of relevant store headers on resume. After each completed keyword, the operator script also compared its location and store fingerprints to that location's first keyword. During Koramangala, the selected address stayed the same but the store fingerprint changed before ice cream; that and later differing runs were retained and flagged. These checks do not prove that results across keywords share an identical store context or snapshot.
+
+A representative single-keyword command, run from the repository root, is:
+
+```sh
+python3 -m app.zepto \
+  --capture data/zepto_private/comparison-v3-capture.txt \
+  --address 'Koramangala 5th Block, 560095' \
+  --keyword 'protein bar' \
+  --out data/zepto_private/comparison-20261209/logged-in/koramangala/protein-bar
+```
+
+Use a new output directory for a new run; add `--resume` only when continuing the same existing search with the same address, keyword, and output path. The initial proof-of-access used `--max-pages 1 --retry-429 0` and was then resumed without the page cap. Normal batch runs used the defaults: up to two automatic retries after a search-page 429, honoring a usable `Retry-After` or a randomized fallback. The batch did not enable the optional paid CapSolver integration. A 401 during address lookup stops the run; it is not automatically renewed. Refresh the browser session and provide a new private capture before resuming, while preserving the prior location and store-context checks.
+
+**Observed status:** The first session completed 22 searches before a Yelahanka lookup returned HTTP 401. After the user refreshed the capture, the remaining eight completed. The logged-in pass covers ten searches each in Koramangala (102 pages, 2,835 placements), the resolved ITPL Main Road suggestion (114 pages, 3,180 placements), and Yelahanka (110 pages, 3,083 placements). The subsequent anonymous v1 pass also completed 30 searches: 68 pages and 1,486 placements in Koramangala, 68 and 1,613 at ITPL Main Road, and 68 and 1,609 in Yelahanka. Counts describe collected placements, not unique products or a controlled comparison; the endpoints, session state, timing and some store contexts differ. See the local Part 1 comparison findings and per-keyword counts for the full verification and limitations.
+
 ## Browser bootstrap and direct v1 search
 
 The separate `app.zepto_browser_v1` collector opens a fresh, visible, logged-out Playwright browser, selects a matching address, and captures the first v1 search response and its request context in memory. It closes the browser and fetches later pages directly with `curl`. This method requires Playwright and an installed Chromium-compatible browser; the direct v3 collector above does not. For example, after installing Playwright in your Python environment, use:
@@ -52,6 +81,14 @@ Use a fresh output directory for each new run. To continue one, repeat the comma
 Response redaction matches known sensitive field names; it is not a guarantee. Review all raw responses before sharing. Never commit cookies, session IDs, request signatures or captured headers.
 
 The request spacing is a conservative starting point, not a verified Zepto limit. A 429 may still occur.
+
+## Completeness and stopping a run
+
+The collectors follow every continuation until the endpoint sets `hasReachedEnd`; `status.json` reports `complete: true` only after that flag is accepted. This confirms the **endpoint page chain**, not that Zepto exposed every product in its catalogue. The CSV contains only ranked `SEARCHED_PRODUCTS_*` cards; separate out-of-stock widgets are excluded because their rank is unclear. Product order and availability can also change between requests or while a crawl is paused.
+
+On 9 December, 27 of 30 anonymous searches ended after seven pages. For anonymous Koramangala protein bar, the first and last saved pages reported `totalProductCount: 200` while the extracted grid contained 132 placements. A single paced follow-up request for page 7 returned zero products and `hasReachedEnd: true`; that one probe does not establish what `totalProductCount` means, nor prove that the site exposed all products. In the saved comparison, grid rows were below the first response's reported total in 26 of 30 anonymous and 29 of 30 logged-in searches. Totals can change and their relationship to ranked placements, duplicates, excluded widgets, and other inventory remains unverified. Do not equate the end flag with full catalogue coverage.
+
+To stop and continue a search, interrupt the process and rerun the same collector with the same keyword, location and output directory plus `--resume`. For the v3 collector supply a working private capture; for v1 the visible browser is reopened if pages remain. The collector rebuilds the published CSV and status from the last checkpoint and continues at its saved next page. The previously committed pages are not added twice; a page fetched before its checkpoint was written may be requested again. A changed resolved address or store context is rejected to avoid mixing pages from different contexts. A stale session, browser challenge, 429 cooldown, or changed store can prevent immediate resumption; preserve the checkpoint and resolve that condition rather than silently starting over. `--max-pages` is a total limit across invocations, so raise it when resuming a capped run.
 
 ## Recovery and rate-limit evidence
 
