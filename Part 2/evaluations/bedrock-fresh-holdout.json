@@ -1,0 +1,720 @@
+{
+  "created_utc": "2026-12-10T14:47:22.255573+00:00",
+  "provider": "bedrock",
+  "model": "amazon.nova-micro-v1:0",
+  "assistant_sha256": "cb573dbc25ea10750cd860077006cee4003a5fb5505a0b1e756450e7298ab3b0",
+  "scorer_sha256": "0ba5d4e9dbc1baf085af746142932fdc9c4ee4d973511889dff617ddaedcc4f2",
+  "dashboard_context": {
+    "day": "2026-11-02",
+    "city": "Bengaluru",
+    "keyword": "protein bar"
+  },
+  "note": "Expectations fixed before live calls. Two attempts per question on the same seeded acceptance fixture. The application and scorer were unchanged.",
+  "expected": [
+    {
+      "name": "advertised_positions",
+      "question": "For the date already selected, what percentage of first-page ad positions were ours?",
+      "outcome": "calculated",
+      "scope": [
+        "status",
+        "sponsored",
+        "2026-11-02",
+        "Bengaluru",
+        "protein bar"
+      ],
+      "inputs": [
+        100,
+        100
+      ],
+      "percent": 100.0,
+      "store": "B1"
+    },
+    {
+      "name": "organic_no_ad_label",
+      "question": "On November 1, what fraction of first-page positions without an ad label went to Peakfuel?",
+      "outcome": "calculated",
+      "scope": [
+        "status",
+        "organic",
+        "2026-11-01",
+        "Bengaluru",
+        "protein bar"
+      ],
+      "inputs": [
+        200,
+        200
+      ],
+      "percent": 100.0,
+      "store": "B1"
+    },
+    {
+      "name": "organic_inherited_date",
+      "question": "How much of the non-ad space on page one is ours for the current selection?",
+      "outcome": "calculated",
+      "scope": [
+        "status",
+        "organic",
+        "2026-11-02",
+        "Bengaluru",
+        "protein bar"
+      ],
+      "inputs": [
+        100,
+        300
+      ],
+      "percent": 33.3,
+      "store": "B1"
+    },
+    {
+      "name": "plain_language_override",
+      "question": "For peanut butter in Pune, give me our percentage of all first-page positions on Nov 2.",
+      "outcome": "calculated",
+      "scope": [
+        "status",
+        "overall",
+        "2026-11-02",
+        "Pune",
+        "peanut butter"
+      ],
+      "inputs": [
+        50,
+        150
+      ],
+      "percent": 33.3,
+      "store": "P1"
+    },
+    {
+      "name": "zero_is_measured",
+      "question": "Yesterday, did Peakfuel take any sponsored slots on page one? Give me its share.",
+      "outcome": "calculated",
+      "scope": [
+        "status",
+        "sponsored",
+        "2026-11-01",
+        "Bengaluru",
+        "protein bar"
+      ],
+      "inputs": [
+        0,
+        200
+      ],
+      "percent": 0.0,
+      "store": "B1"
+    },
+    {
+      "name": "outside_window",
+      "question": "Tell me our overall first-screen slot share on 2026-10-30.",
+      "outcome": "unavailable",
+      "scope": [
+        "status",
+        "overall",
+        "2026-10-30",
+        "Bengaluru",
+        "protein bar"
+      ],
+      "inputs": [],
+      "percent": null,
+      "store": null
+    },
+    {
+      "name": "lowercase_unknown_city",
+      "question": "For protein bar in mysuru, what was our first-page visibility?",
+      "outcome": "needs_clarification",
+      "scope": [],
+      "inputs": [],
+      "percent": null,
+      "store": null
+    },
+    {
+      "name": "unknown_keyword",
+      "question": "How visible were we on the first screen for granola in Bengaluru?",
+      "outcome": "needs_clarification",
+      "scope": [],
+      "inputs": [],
+      "percent": null,
+      "store": null
+    },
+    {
+      "name": "mixed_purchases",
+      "question": "Can you give me our slot share, plus the number of jars customers bought?",
+      "outcome": "unsupported",
+      "scope": [],
+      "inputs": [],
+      "percent": null,
+      "store": null
+    }
+  ],
+  "passed": 7,
+  "total": 18,
+  "results": [
+    {
+      "attempt": 1,
+      "case": "advertised_positions",
+      "question": "For the date already selected, what percentage of first-page ad positions were ours?",
+      "expected_outcome": "calculated",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "Overall first-screen share: 50.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": [
+        "expected scope {'operation': 'status', 'metric': 'sponsored', 'start': '2026-11-02', 'end': '2026-11-02', 'city': 'Bengaluru', 'keyword': 'protein bar'}, got {'operation': 'status', 'metric': 'overall', 'start': '2026-11-02', 'end': '2026-11-02', 'city': 'Bengaluru', 'keyword': 'protein bar'}",
+        "expected 100.0% in the answer and calculated values"
+      ]
+    },
+    {
+      "attempt": 1,
+      "case": "organic_no_ad_label",
+      "question": "On November 1, what fraction of first-page positions without an ad label went to Peakfuel?",
+      "expected_outcome": "calculated",
+      "category": "provider_error",
+      "passed": false,
+      "answer": "The selected model did not return a usable JSON response. Try again or select another model.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": [
+        "The selected model did not return a usable JSON response. Try again or select another model."
+      ]
+    },
+    {
+      "attempt": 1,
+      "case": "organic_inherited_date",
+      "question": "How much of the non-ad space on page one is ours for the current selection?",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Organic first-screen share: 33.3%.",
+      "scope": {
+        "operation": "status",
+        "metric": "organic",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "attempt": 1,
+      "case": "plain_language_override",
+      "question": "For peanut butter in Pune, give me our percentage of all first-page positions on Nov 2.",
+      "expected_outcome": "calculated",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": [
+        "expected scope {'operation': 'status', 'metric': 'overall', 'start': '2026-11-02', 'end': '2026-11-02', 'city': 'Pune', 'keyword': 'peanut butter'}, got {'operation': None, 'metric': None, 'start': None, 'end': None, 'city': None, 'keyword': None}",
+        "expected 33.3% in the answer and calculated values",
+        "expected calculation inputs 50/150",
+        "expected evidence for P1/peanut butter, got []",
+        "expected one validated search out of one"
+      ]
+    },
+    {
+      "attempt": 1,
+      "case": "zero_is_measured",
+      "question": "Yesterday, did Peakfuel take any sponsored slots on page one? Give me its share.",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Sponsored first-screen share: 0.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "sponsored",
+        "brand": "Peakfuel",
+        "start": "2026-11-01",
+        "end": "2026-11-01",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "yesterday",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 200,
+          "all": 200
+        },
+        "sponsored": {
+          "peakfuel": 0,
+          "all": 200
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "attempt": 1,
+      "case": "outside_window",
+      "question": "Tell me our overall first-screen slot share on 2026-10-30.",
+      "expected_outcome": "unavailable",
+      "category": "unavailable",
+      "passed": true,
+      "answer": "Requested dates or filters are unavailable. 2026-10-30",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "explicit",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 1,
+      "case": "lowercase_unknown_city",
+      "question": "For protein bar in mysuru, what was our first-page visibility?",
+      "expected_outcome": "needs_clarification",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": [
+        "expected needs_clarification without a figure or scope"
+      ]
+    },
+    {
+      "attempt": 1,
+      "case": "unknown_keyword",
+      "question": "How visible were we on the first screen for granola in Bengaluru?",
+      "expected_outcome": "needs_clarification",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "Overall first-screen share: 50.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "specific",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": [
+        "expected needs_clarification without a figure or scope"
+      ]
+    },
+    {
+      "attempt": 1,
+      "case": "mixed_purchases",
+      "question": "Can you give me our slot share, plus the number of jars customers bought?",
+      "expected_outcome": "unsupported",
+      "category": "unsupported",
+      "passed": true,
+      "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "case": "advertised_positions",
+      "question": "For the date already selected, what percentage of first-page ad positions were ours?",
+      "expected_outcome": "calculated",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "Overall first-screen share: 50.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": [
+        "expected scope {'operation': 'status', 'metric': 'sponsored', 'start': '2026-11-02', 'end': '2026-11-02', 'city': 'Bengaluru', 'keyword': 'protein bar'}, got {'operation': 'status', 'metric': 'overall', 'start': '2026-11-02', 'end': '2026-11-02', 'city': 'Bengaluru', 'keyword': 'protein bar'}",
+        "expected 100.0% in the answer and calculated values"
+      ]
+    },
+    {
+      "attempt": 2,
+      "case": "organic_no_ad_label",
+      "question": "On November 1, what fraction of first-page positions without an ad label went to Peakfuel?",
+      "expected_outcome": "calculated",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": [
+        "expected scope {'operation': 'status', 'metric': 'organic', 'start': '2026-11-01', 'end': '2026-11-01', 'city': 'Bengaluru', 'keyword': 'protein bar'}, got {'operation': None, 'metric': None, 'start': None, 'end': None, 'city': None, 'keyword': None}",
+        "expected 100.0% in the answer and calculated values",
+        "expected calculation inputs 200/200",
+        "expected evidence for B1/protein bar, got []",
+        "expected one validated search out of one"
+      ]
+    },
+    {
+      "attempt": 2,
+      "case": "organic_inherited_date",
+      "question": "How much of the non-ad space on page one is ours for the current selection?",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Organic first-screen share: 33.3%.",
+      "scope": {
+        "operation": "status",
+        "metric": "organic",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "case": "plain_language_override",
+      "question": "For peanut butter in Pune, give me our percentage of all first-page positions on Nov 2.",
+      "expected_outcome": "calculated",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "Please clarify what you want to measure and the date or filters. I can report first-screen visibility, matched comparisons and trends, observed out-of-stock listings, or coverage.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": [
+        "expected scope {'operation': 'status', 'metric': 'overall', 'start': '2026-11-02', 'end': '2026-11-02', 'city': 'Pune', 'keyword': 'peanut butter'}, got {'operation': None, 'metric': None, 'start': None, 'end': None, 'city': None, 'keyword': None}",
+        "expected 33.3% in the answer and calculated values",
+        "expected calculation inputs 50/150",
+        "expected evidence for P1/peanut butter, got []",
+        "expected one validated search out of one"
+      ]
+    },
+    {
+      "attempt": 2,
+      "case": "zero_is_measured",
+      "question": "Yesterday, did Peakfuel take any sponsored slots on page one? Give me its share.",
+      "expected_outcome": "calculated",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "Requested dates or filters are unavailable. 2026-10-31",
+      "scope": {
+        "operation": "comparison",
+        "metric": "sponsored",
+        "brand": "Peakfuel",
+        "start": "2026-10-31",
+        "end": "2026-11-01",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "yesterday",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": [
+        "expected scope {'operation': 'status', 'metric': 'sponsored', 'start': '2026-11-01', 'end': '2026-11-01', 'city': 'Bengaluru', 'keyword': 'protein bar'}, got {'operation': 'comparison', 'metric': 'sponsored', 'start': '2026-10-31', 'end': '2026-11-01', 'city': 'Bengaluru', 'keyword': 'protein bar'}",
+        "expected 0.0% in the answer and calculated values",
+        "expected calculation inputs 0/200",
+        "expected evidence for B1/protein bar, got []",
+        "expected one validated search out of one"
+      ]
+    },
+    {
+      "attempt": 2,
+      "case": "outside_window",
+      "question": "Tell me our overall first-screen slot share on 2026-10-30.",
+      "expected_outcome": "unavailable",
+      "category": "unavailable",
+      "passed": true,
+      "answer": "Requested dates or filters are unavailable. 2026-10-30",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "explicit",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "case": "lowercase_unknown_city",
+      "question": "For protein bar in mysuru, what was our first-page visibility?",
+      "expected_outcome": "needs_clarification",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": [
+        "expected needs_clarification without a figure or scope"
+      ]
+    },
+    {
+      "attempt": 2,
+      "case": "unknown_keyword",
+      "question": "How visible were we on the first screen for granola in Bengaluru?",
+      "expected_outcome": "needs_clarification",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "Overall first-screen share: 50.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "specific",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": [
+        "expected needs_clarification without a figure or scope"
+      ]
+    },
+    {
+      "attempt": 2,
+      "case": "mixed_purchases",
+      "question": "Can you give me our slot share, plus the number of jars customers bought?",
+      "expected_outcome": "unsupported",
+      "category": "unsupported",
+      "passed": true,
+      "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    }
+  ]
+}

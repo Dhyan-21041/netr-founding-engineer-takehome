@@ -1,0 +1,649 @@
+{
+  "created_utc": "2026-12-10T14:15:24.924101+00:00",
+  "provider": "bedrock",
+  "model": "amazon.nova-micro-v1:0",
+  "repeats": 2,
+  "correct": 13,
+  "total": 16,
+  "results": [
+    {
+      "case": "week",
+      "attempt": 1,
+      "question": "How did we do on protein bar this week?",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "overview",
+        "start": "2026-11-09",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": null,
+        "start": null,
+        "end": null,
+        "city": null,
+        "keyword": null
+      },
+      "correct": false,
+      "plan": {
+        "operation": "overview",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "this_week",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "Please specify overall, organic, or sponsored visibility."
+    },
+    {
+      "case": "week",
+      "attempt": 2,
+      "question": "How did we do on protein bar this week?",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "overview",
+        "start": "2026-11-09",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "overview",
+        "start": "2026-11-09",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "overview",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "this_week",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "week_mid",
+      "attempt": 1,
+      "question": "Give me the overview for this week.",
+      "anchor": "2026-11-11",
+      "expected": {
+        "operation": "overview",
+        "start": "2026-11-09",
+        "end": "2026-11-11",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "overview",
+        "start": "2026-11-09",
+        "end": "2026-11-11",
+        "city": "Bengaluru",
+        "keyword": null
+      },
+      "correct": false,
+      "plan": {
+        "operation": "overview",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "all",
+          "value": null
+        },
+        "period": {
+          "kind": "this_week",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "week_mid",
+      "attempt": 2,
+      "question": "Give me the overview for this week.",
+      "anchor": "2026-11-11",
+      "expected": {
+        "operation": "overview",
+        "start": "2026-11-09",
+        "end": "2026-11-11",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "overview",
+        "start": "2026-11-09",
+        "end": "2026-11-11",
+        "city": "Bengaluru",
+        "keyword": null
+      },
+      "correct": false,
+      "plan": {
+        "operation": "overview",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "all",
+          "value": null
+        },
+        "period": {
+          "kind": "this_week",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "last_week",
+      "attempt": 1,
+      "question": "Show our visibility trend last week.",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "trend",
+        "start": "2026-11-02",
+        "end": "2026-11-08",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "trend",
+        "start": "2026-11-02",
+        "end": "2026-11-08",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "trend",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "last_week",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "last_week",
+      "attempt": 2,
+      "question": "Show our visibility trend last week.",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "trend",
+        "start": "2026-11-02",
+        "end": "2026-11-08",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "trend",
+        "start": "2026-11-02",
+        "end": "2026-11-08",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "trend",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "last_week",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "seven_days",
+      "attempt": 1,
+      "question": "Show our visibility trend over the last seven days.",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "trend",
+        "start": "2026-11-08",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "trend",
+        "start": "2026-11-08",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "trend",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "last_seven_days",
+          "start": "2026-11-07",
+          "end": "2026-11-13"
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "seven_days",
+      "attempt": 2,
+      "question": "Show our visibility trend over the last seven days.",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "trend",
+        "start": "2026-11-08",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "trend",
+        "start": "2026-11-08",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "trend",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "last_seven_days",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "yesterday",
+      "attempt": 1,
+      "question": "What was our first-screen visibility yesterday?",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "status",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "status",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "status",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "yesterday",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "yesterday",
+      "attempt": 2,
+      "question": "What was our first-screen visibility yesterday?",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "status",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "status",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "status",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "yesterday",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "selected",
+      "attempt": 1,
+      "question": "What was our first-screen visibility on the selected day?",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "status",
+        "start": "2026-11-14",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "status",
+        "start": "2026-11-14",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "status",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "selected_day",
+          "start": "2026-11-14",
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "selected",
+      "attempt": 2,
+      "question": "What was our first-screen visibility on the selected day?",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "status",
+        "start": "2026-11-14",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "status",
+        "start": "2026-11-14",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "status",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "selected_day",
+          "start": "2026-11-14",
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "explicit",
+      "attempt": 1,
+      "question": "Show our visibility trend from 2026-11-10 to 2026-11-12.",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "trend",
+        "start": "2026-11-10",
+        "end": "2026-11-12",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "trend",
+        "start": "2026-11-10",
+        "end": "2026-11-12",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "trend",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "explicit",
+          "start": "2026-11-10",
+          "end": "2026-11-12"
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "explicit",
+      "attempt": 2,
+      "question": "Show our visibility trend from 2026-11-10 to 2026-11-12.",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "trend",
+        "start": "2026-11-10",
+        "end": "2026-11-12",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "trend",
+        "start": "2026-11-10",
+        "end": "2026-11-12",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "trend",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "explicit",
+          "start": "2026-11-10",
+          "end": "2026-11-12"
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "comparison",
+      "attempt": 1,
+      "question": "Compare our first-screen visibility to the previous day.",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "comparison",
+        "start": "2026-11-13",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "comparison",
+        "start": "2026-11-13",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "comparison",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "selected_day",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    },
+    {
+      "case": "comparison",
+      "attempt": 2,
+      "question": "Compare our first-screen visibility to the previous day.",
+      "anchor": "2026-11-14",
+      "expected": {
+        "operation": "comparison",
+        "start": "2026-11-13",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "actual": {
+        "operation": "comparison",
+        "start": "2026-11-13",
+        "end": "2026-11-14",
+        "city": "Bengaluru",
+        "keyword": "protein bar"
+      },
+      "correct": true,
+      "plan": {
+        "operation": "comparison",
+        "metric": "overall",
+        "city": {
+          "mode": "specific",
+          "value": "Bengaluru"
+        },
+        "keyword": {
+          "mode": "specific",
+          "value": "protein bar"
+        },
+        "period": {
+          "kind": "selected_day",
+          "start": null,
+          "end": null
+        }
+      },
+      "prompt_sha256": "a6b203788542d83b4ae01fea3963fc887b32fc45d18b2945b191ef73f0aad13a",
+      "outcome": "calculated"
+    }
+  ]
+}

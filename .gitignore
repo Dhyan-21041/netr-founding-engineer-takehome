@@ -11,3 +11,7 @@ data/*.sqlite3-shm
 data/*.sqlite3-wal
 
 .zepto-rate-state.json
+
+# Local provider credentials
+.env
+.env.*
