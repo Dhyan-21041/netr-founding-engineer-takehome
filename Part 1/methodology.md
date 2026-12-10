@@ -4,7 +4,7 @@
 
 I chose **Max Protein** and searched ten keywords for each of three Bengaluru addresses: Koramangala 5th Block, ITPL Main Road in Whitefield, and Yelahanka New Town. A row represents one product placement in one search; the same product can appear more than once.
 
-- `max-protein-focused-search-results.csv` contains 970 Max Protein placements from searches such as **“protein bar Max Protein”**: 238 in Koramangala, 373 in Whitefield and 359 in Yelahanka.
+- `max-protein-focused-search-results.csv` contains 970 Max Protein placements from searches such as **“protein bar Max Protein”**: 238 in Koramangala, 373 in Whitefield and 359 in Yelahanka. It has rows for 24 of the 30 location/query combinations; a missing combination in this filtered file does not establish an empty upstream search.
 - `part1-search-results.csv` contains all 9,098 placements from the earlier keyword-only searches, such as **“protein bar”**, including other brands.
 
 Zepto returned other brands and sometimes products outside the searched category even for brand-focused queries. I therefore filtered the focused CSV to rows whose response brand is Max Protein. Positions are the original positions in each search, not new ranks after filtering.
@@ -19,7 +19,7 @@ For each keyword, the collector sends a JSON body containing `query`, `pageNumbe
 
 ## Method 2: Playwright and anonymous requests
 
-For the keyword-only comparison, `app/zepto_browser_v1.py` opens a **visible, logged-out Playwright browser**, selects the address and searches the keyword. It captures the successful page 0 response and its request details from `GET https://bff-gateway.zepto.com/search-federator-service/api/v1/search`, then closes the browser.
+For the anonymous keyword-only comparison, `app/zepto_browser_v1.py` opens a **visible, logged-out Playwright browser**, selects the address and searches the keyword. It captures the successful page 0 response and its request details from `GET https://bff-gateway.zepto.com/search-federator-service/api/v1/search`, then closes the browser. The submitted 9,098-row keyword-only CSV has the counts documented for the logged-in v3 run, not the anonymous comparison.
 
 The script fetches later pages directly with `curl`, reusing the captured URL and headers. It applies each response's `nextPageParams`, including `pageNumber`, to the next URL and stops at `hasReachedEnd`. For example, the saved Koramangala protein-bar search went from page 0 to page 1, then page 2, and reported the end on page 6. **Later requests did not run inside the browser.**
 

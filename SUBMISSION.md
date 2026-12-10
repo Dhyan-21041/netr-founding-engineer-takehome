@@ -1,0 +1,26 @@
+# Submission map and audit notes
+
+The original assignment is in `Founding Engineer take-home — brief.docx`. This map describes the files in this checkout and the known gaps; it does not assert that the submission is complete.
+
+| Requested item | Location and qualification |
+| --- | --- |
+| Part 1 CSV, all ten requested keywords at three locations | `Part 1/part1-search-results.csv`: 9,098 placements, 30 location/keyword combinations, all brands. This corresponds to the logged-in keyword-only collection by its counts. |
+| One selected brand | `Part 1/max-protein-focused-search-results.csv`: 970 Max Protein placements from brand-appended queries, with rows in 24 combinations. These are different searches from the ten exact keywords; do not treat the six absent combinations as validated empty results from this CSV alone. |
+| Part 1 code, raw examples, collection and checks | `Part 1/app/`, `Part 1/raw-samples/`, and `Part 1/methodology.md`. The root `app/` and `tests/` contain the runnable collectors and tests. The methodology documents the privacy, location, stock and completeness limitations. |
+| Part 2 crawler, storage, checks, dashboard and ask-box | `Part 2/`, especially `Part 2/README.md`, `app/`, and `tests/`. The database is intentionally excluded; run the mock and crawler as instructed. Persistent mock failures leave 55 page chains incomplete in the saved local run. |
+| Setup, choices, omissions and 40-store scaling | `Part 2/README.md`, including its scaling and remaining-work section. |
+| Evidence of answers | `Part 2/tests/test_analytics_ground_truth.py` and `Part 2/evaluations/`, explained in `Part 2/README.md`. Controlled tests are not proof of reliable interpretation by a live model. |
+| Where I disagreed with AI code | **Not supplied:** a contemporaneous, reviewed account attributing specific disagreements to the actual development conversation has not been assembled. Do not substitute a retrospective guess. |
+| AI chat logs | **Not supplied:** the complete relevant logs have not been assembled and reviewed for private data. The recipient needs these to satisfy the brief. |
+
+## Audit performed 10 December 2026
+
+- On this machine, Part 1's 40 tests passed with Python 3.15.2. Python 3.10 failed to import `typing.NotRequired`; the Part 1 setup now says Python 3.11 or newer. A fresh Zepto session and live crawl were not tested.
+- Part 2's 79 tests passed with Python 3.10. The local saved database quality summary reported 2,016 valid first pages, including 70 valid empty searches, and 1,961 complete of 2,016 page chains. The quality command exited 1 because 55 chains were incomplete. The independent mock-data comparison checked 5,602 accepted pages with zero mismatches and SQLite integrity `ok`.
+- These checks used an existing local database, which is not included in Git. This audit did not perform a new full crawl or a new live model evaluation. The documented prior model evaluations found failures and are not an accuracy guarantee.
+- The active crawler lacks run-scoped identity and cannot retain four independent observations for the same day. The dashboard uses eligible first pages, and the checks cannot prove that the upstream source omitted no data. Location suggestions are not independent proof of exact delivery points.
+- The branch's Part 2 PR was already merged. The final audit changes need to be published separately. Private GitHub access must be granted to the recipient or a reviewed zip shared as instructed in the brief.
+
+## Before sending
+
+Review and provide the relevant AI chat logs, remove credentials and private data, and add a truthful account of actual disagreements supported by those logs. Verify recipient access to the final revision. The proposed email is in `SUBMISSION_MESSAGE.md`; it has not been sent.
