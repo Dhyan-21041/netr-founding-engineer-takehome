@@ -79,6 +79,12 @@ def collect(job):
         err=str(e); x=None
     now=datetime.datetime.now(datetime.timezone.utc).isoformat()
     with db() as c:
+        # Serialize the status check with the write so duplicate workers cannot
+        # replace or downgrade an accepted page after their requests finish.
+        c.execute('BEGIN IMMEDIATE')
+        state=c.execute('SELECT status FROM pages WHERE store=? AND keyword=? AND day=? AND page=?',job).fetchone()
+        if state is None: raise ValueError('Page was not scheduled')
+        if state[0]=='ok': return True
         if x:
             prev=c.execute('SELECT total FROM pages WHERE store=? AND keyword=? AND day=? AND status="ok" AND page!=? LIMIT 1',(s,k,d,p)).fetchone()
             if prev and prev[0]!=x['total']: err='total differs between pages'; x=None
@@ -116,9 +122,9 @@ def run(args):
     if any(not s.get('name') or not s.get('city') for s in stores) or any(not k.get('keyword') or type(k.get('monthly_searches')) is not int or k['monthly_searches'] < 0 for k in kws):
         raise ValueError('Invalid metadata; crawl not scheduled')
     with db() as c:
-        previous_stores = dict(c.execute('SELECT id, json_array(name,city,lat,lng) FROM stores'))
+        previous_stores = {row[0]: tuple(row[1:]) for row in c.execute('SELECT id,name,city,lat,lng FROM stores')}
         previous_keywords = dict(c.execute('SELECT keyword,volume FROM keywords'))
-        current_stores = {s['store_id']: json.dumps([s['name'],s['city'],s['lat'],s['lng']],separators=(',',':'),ensure_ascii=False) for s in stores}
+        current_stores = {s['store_id']: (s['name'],s['city'],s['lat'],s['lng']) for s in stores}
         current_keywords = {k['keyword']:k['monthly_searches'] for k in kws}
         if previous_stores and (previous_stores != current_stores or previous_keywords != current_keywords):
             raise ValueError('Metadata changed since this database was created; use a new database to avoid mixing runs')

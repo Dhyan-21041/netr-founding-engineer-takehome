@@ -3,6 +3,7 @@ import argparse
 import json
 import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -15,7 +16,7 @@ def main():
     args = parser.parse_args()
     checked = 0
     mismatches = []
-    with sqlite3.connect(args.db) as conn:
+    with closing(sqlite3.connect(args.db)) as conn:
         for store, keyword, day, page, raw in conn.execute("SELECT store,keyword,day,page,raw FROM pages WHERE status='ok'"):
             expected = mock.serp(store, keyword, day)[(page-1)*8:page*8]
             if json.loads(raw)['results'] != expected:

@@ -2,6 +2,7 @@ import os
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from app import analytics, assistant
 from app.dashboard import dashboard
 
@@ -57,7 +58,7 @@ class SharedAnalyticsTests(unittest.TestCase):
     def test_assistant_path_matches_service_with_model_interpretation(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, 'db')
-            with sqlite3.connect(path) as conn:
+            with closing(sqlite3.connect(path)) as conn, conn:
                 conn.executescript("CREATE TABLE pages(day TEXT); CREATE TABLE stores(city TEXT); CREATE TABLE keywords(keyword TEXT); INSERT INTO pages VALUES('2026-11-14'); INSERT INTO stores VALUES('Mumbai'); INSERT INTO keywords VALUES('protein bar');")
             intent = {'operation': 'trend', 'metric': 'overall', 'city': {'mode': 'inherit'}, 'keyword': {'mode': 'inherit'}, 'period': {'kind': 'last_seven_days'}}
             out = assistant.answer('Trend?', path, fixture, {'day':'2026-11-14','city':'Mumbai','keyword':'protein bar'}, lambda *_: intent)

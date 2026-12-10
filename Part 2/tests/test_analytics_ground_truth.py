@@ -65,6 +65,18 @@ class IndependentGroundTruthTests(unittest.TestCase):
                         self.save(conn, day, 'b', low)
         self.addCleanup(self.tmp.cleanup)
 
+    def test_report_closes_owned_connection_on_unexpected_error_but_not_borrowed(self):
+        owned = sqlite3.connect(':memory:')
+        with patch.object(analytics.sqlite3, 'connect', return_value=owned):
+            with self.assertRaises(sqlite3.OperationalError):
+                analytics.report('unused')
+        with self.assertRaises(sqlite3.ProgrammingError):
+            owned.execute('SELECT 1')
+        with closing(sqlite3.connect(':memory:')) as borrowed:
+            with self.assertRaises(sqlite3.OperationalError):
+                analytics.report('unused', connection=borrowed)
+            self.assertEqual(borrowed.execute('SELECT 1').fetchone()[0], 1)
+
     @staticmethod
     def save(conn, day, keyword, rows):
         raw = {'store_id': 'S1', 'keyword': keyword, 'day': day, 'page': 1,
@@ -135,8 +147,7 @@ class IndependentGroundTruthTests(unittest.TestCase):
         self.assertEqual([(d['measured'], d['expected'], d['unmeasured']) for d in coverage['evidence']['values']], [(2,2,0), (1,2,1), (2,2,0)])
 
     def test_valid_empty_search_is_measured_but_contributes_no_slots(self):
-        import sqlite3
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute("DELETE FROM results WHERE day='2026-11-14' AND keyword='b'")
             raw = {'store_id':'S1', 'keyword':'b', 'day':'2026-11-14', 'page':1,
                    'total':0, 'has_next':False, 'results':[]}
@@ -147,8 +158,7 @@ class IndependentGroundTruthTests(unittest.TestCase):
         self.assertEqual(report['weighted_slot_evidence']['overall'], {'peakfuel':300, 'all':400})
 
     def test_invalid_search_is_excluded_not_counted_as_zero(self):
-        import sqlite3
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute("UPDATE results SET brand='Peakfuel' WHERE day='2026-11-14' AND keyword='b' AND position=1")
         report = self.report('2026-11-14', city='City')
         self.assertEqual((report['coverage']['measured'], report['coverage']['unmeasured']), (1, 1))

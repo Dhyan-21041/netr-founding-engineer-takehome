@@ -3,6 +3,7 @@ import os
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from unittest.mock import patch
 
 from app import assistant
@@ -14,7 +15,7 @@ class AssistantEvaluationTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.path = os.path.join(self.tmp.name, 'data.sqlite')
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.executescript("CREATE TABLE pages(day TEXT); CREATE TABLE stores(city TEXT); CREATE TABLE keywords(keyword TEXT); INSERT INTO pages VALUES('2026-11-14'); INSERT INTO stores VALUES('Mumbai'); INSERT INTO keywords VALUES('protein bar');")
         self.context = {'day': '2026-11-14', 'city': 'Mumbai', 'keyword': 'protein bar'}
 
@@ -84,7 +85,7 @@ class AssistantEvaluationTests(unittest.TestCase):
                 self.assertEqual(scope['metric'], 'overall')
 
     def test_multiple_keywords_need_clarification(self):
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute("INSERT INTO keywords VALUES ('peanut butter')")
         result = self.ask('Show visibility for protein bar and peanut butter.', self.plan())
         self.assertIn('clarify', result['answer'])

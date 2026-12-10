@@ -1,29 +1,32 @@
 """Shared deterministic reporting and analytical operations."""
 import sqlite3
 from collections import Counter
+from contextlib import closing
 from datetime import date, timedelta
 from app.quality import assess_search, FIELDS
 from app.tracking import classify, load_config
 
 def report(db_path, day=None, keyword=None, city=None, config_loader=load_config, connection=None):
-    owns_connection = connection is None
-    c = connection or sqlite3.connect(db_path)
+    if connection is not None:
+        return _report(connection, day, keyword, city, config_loader)
+    with closing(sqlite3.connect(db_path)) as c:
+        c.execute('BEGIN')
+        return _report(c, day, keyword, city, config_loader)
+
+
+def _report(c, day, keyword, city, config_loader):
     c.row_factory = sqlite3.Row
-    if owns_connection: c.execute('BEGIN')
     days=[r[0] for r in c.execute('SELECT DISTINCT day FROM pages ORDER BY day')]
     if not days:
-        if owns_connection: c.close()
         return {'error':'No crawl has been started. Run the crawler first.'}
     day=day or days[-1]
     if day not in days:
-        if owns_connection: c.close()
         return {'error':'The requested date is not present in the scheduled page records.'}
     clauses=['1=1']; params=[day]
     if keyword: clauses.append('k.keyword=?'); params.append(keyword)
     if city: clauses.append('s.city=?'); params.append(city)
     rows=c.execute('SELECT s.id AS store,k.keyword,COALESCE(p.status,\'not scheduled\') AS status,p.total,p.has_next,p.error,p.raw,s.name,s.city,k.volume FROM stores s CROSS JOIN keywords k LEFT JOIN pages p ON p.store=s.id AND p.keyword=k.keyword AND p.day=? AND p.page=1 WHERE '+' AND '.join(clauses),params).fetchall()
     if not rows:
-        if owns_connection: c.close()
         return {'error':'No search combinations found for the requested date and filters.'}
     results=c.execute('SELECT store,keyword,day,page,position,product_id,title,brand,price,mrp,in_stock,sponsored FROM results WHERE day=? ORDER BY position',(day,)).fetchall()
     page_rows={}
@@ -37,7 +40,6 @@ def report(db_path, day=None, keyword=None, city=None, config_loader=load_config
     try:
         tracked_products = config_loader()
     except (OSError, ValueError, TypeError) as exc:
-        if owns_connection: c.close()
         return {'error': 'Invalid tracked-products configuration: ' + str(exc)}
     stats={}; details=[]; failures=[]; tracked=[]; full_complete=0; full_issues=[]
     for row in rows:
@@ -64,7 +66,6 @@ def report(db_path, day=None, keyword=None, city=None, config_loader=load_config
     def pct(mode):
         n,d=stats.get(mode,(0,0)); return round(100*n/d,1) if d else None
     later=c.execute('SELECT p.status,count(*) FROM pages p JOIN stores s ON s.id=p.store JOIN keywords k ON k.keyword=p.keyword WHERE p.day=? AND p.page>1' + (' AND p.keyword=?' if keyword else '') + (' AND s.city=?' if city else '') + ' GROUP BY p.status',[day]+([keyword] if keyword else [])+([city] if city else [])).fetchall()
-    if owns_connection: c.close()
     return {'day':day,'filters':{'keyword':keyword,'city':city},'coverage':{'measured':len(details),'expected':len(rows),'unmeasured':len(failures),'valid_empty':sum(d['total_results']==0 for d in details),'unmeasured_examples':failures[:12],'full_search_complete':full_complete,'full_search_incomplete':len(full_issues),'full_search_issue_examples':full_issues[:12]},'weighted_top8_share_percent':{mode:pct(mode) for mode in ('overall','organic','sponsored')},'weighted_slot_evidence':{mode:{'peakfuel':stats.get(mode,[0,0])[0],'all':stats.get(mode,[0,0])[1]} for mode in ('overall','organic','sponsored')},'ranking':{'top3_present':sum(d['best_peakfuel_position'] is not None and d['best_peakfuel_position']<=3 for d in details),'measured':len(details)},'tracked_products':tracked,'out_of_stock_observations':sum(len(d['peakfuel_out_of_stock']) for d in details) if details else None,'details':details,'later_page_status':dict(later),'method':'Weighted share = sum(monthly keyword searches × Peakfuel first-screen slots) / sum(monthly keyword searches × all first-screen slots), overall and by placement type. Empty and unmeasured searches contribute no slots. Keyword volume is a proxy, not store traffic. Stock is first-screen listings only.'}
 
 

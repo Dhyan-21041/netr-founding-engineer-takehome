@@ -1,5 +1,6 @@
 """Exercise the crawler entry point and the default collection coverage contract."""
 
+import concurrent.futures
 import json
 import os
 import signal
@@ -12,6 +13,7 @@ import unittest
 from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
@@ -58,6 +60,99 @@ class CollectionAcceptanceTests(unittest.TestCase):
             with crawl.db() as conn:
                 conn.execute("INSERT INTO stores VALUES ('S1','Store','City',0,0)")
                 conn.execute("INSERT INTO keywords VALUES ('protein bar',100)")
+
+    def test_resume_accepts_numerically_equal_coordinates_but_rejects_changes(self):
+        with patch.object(crawl, 'DB', str(self.db_path)):
+            crawl.setup()
+            stores = [{'store_id': 'S1', 'name': 'Store', 'city': 'City', 'lat': 0, 'lng': 1}]
+            keywords = [{'keyword': 'protein bar', 'monthly_searches': 100}]
+
+            def fetch(path, params=None, **kwargs):
+                if path == '/v1/stores': return {'stores': stores}
+                if path == '/v1/keywords': return {'keywords': keywords}
+                return response(params['page'], params['day'], 0)
+
+            args = SimpleNamespace(days=[DAY], workers=1)
+            with patch.object(crawl, 'get', side_effect=fetch):
+                crawl.run(args)
+                crawl.run(args)
+                stores[0]['lat'] = 2
+                with self.assertRaisesRegex(ValueError, 'Metadata changed'):
+                    crawl.run(args)
+
+    def test_reprocessing_accepted_page_cannot_replace_or_downgrade_it(self):
+        self.initialize()
+        job = ('S1', 'protein bar', DAY, 1)
+        with patch.object(crawl, 'DB', str(self.db_path)):
+            with crawl.db() as conn:
+                conn.execute('INSERT INTO pages(store,keyword,day,page,status) VALUES (?,?,?,?,?)', (*job, 'pending'))
+            original = response(1, total=1)
+            with patch.object(crawl, 'get', return_value=original):
+                self.assertTrue(crawl.collect(job))
+            with crawl.db() as conn:
+                before_page = conn.execute('SELECT * FROM pages').fetchall()
+                before_rows = conn.execute('SELECT * FROM results').fetchall()
+            replacement = response(1, total=1)
+            replacement['results'][0]['product_id'] = 'different'
+            for outcome in (original, replacement, RuntimeError('temporary failure')):
+                with self.subTest(outcome=outcome), patch.object(crawl, 'get', side_effect=[outcome]):
+                    self.assertTrue(crawl.collect(job))
+                with crawl.db() as conn:
+                    self.assertEqual(conn.execute('SELECT * FROM pages').fetchall(), before_page)
+                    self.assertEqual(conn.execute('SELECT * FROM results').fetchall(), before_rows)
+
+    def test_concurrent_attempts_do_not_replace_the_first_accepted_page(self):
+        self.initialize()
+        job = ('S1', 'protein bar', DAY, 1)
+        barrier = threading.Barrier(2)
+        attempts = iter(('A', 'B'))
+        lock = threading.Lock()
+        with patch.object(crawl, 'DB', str(self.db_path)):
+            with crawl.db() as conn:
+                conn.execute('INSERT INTO pages(store,keyword,day,page,status) VALUES (?,?,?,?,?)', (*job, 'pending'))
+
+            def fetch(*args, **kwargs):
+                with lock: product = next(attempts)
+                value = response(1, total=1)
+                value['results'][0]['product_id'] = product
+                barrier.wait(timeout=5)
+                return value
+
+            with patch.object(crawl, 'get', side_effect=fetch), concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+                self.assertEqual(list(pool.map(crawl.collect, [job, job])), [True, True])
+            with crawl.db() as conn:
+                status, raw, count = conn.execute('SELECT status,raw,attempts FROM pages').fetchone()
+                product = conn.execute('SELECT product_id FROM results').fetchone()[0]
+            self.assertEqual((status, count), ('ok', 1))
+            self.assertIn(product, ('A', 'B'))
+            self.assertEqual(json.loads(raw)['results'][0]['product_id'], product)
+
+    def test_requested_days_also_resume_other_unfinished_work(self):
+        self.initialize()
+        new_day = '2026-11-14'
+        requested = []
+        with patch.object(crawl, 'DB', str(self.db_path)):
+            with crawl.db() as conn:
+                conn.execute('INSERT INTO pages(store,keyword,day,page,status) VALUES (?,?,?,?,?)',
+                             ('S1', 'protein bar', DAY, 1, 'failed'))
+
+            def fetch(path, params=None, **kwargs):
+                if path == '/v1/stores':
+                    return {'stores': [dict(store_id='S1', name='Store', city='City', lat=0.0, lng=0.0)]}
+                if path == '/v1/keywords':
+                    return {'keywords': [dict(keyword='protein bar', monthly_searches=100)]}
+                requested.append(params['day'])
+                if params['day'] == DAY: raise RuntimeError('still failed')
+                return response(params['page'], params['day'], 0)
+
+            with patch.object(crawl, 'get', side_effect=fetch):
+                with self.assertRaises(SystemExit) as result:
+                    crawl.run(SimpleNamespace(days=[new_day], workers=1))
+            self.assertEqual(result.exception.code, 1)
+            self.assertEqual(set(requested), {DAY, new_day})
+            with crawl.db() as conn:
+                self.assertEqual(conn.execute('SELECT day,status FROM pages ORDER BY day').fetchall(),
+                                 [(DAY, 'failed'), (new_day, 'ok')])
 
     def test_sigkill_and_restart_preserves_accepted_page_and_finishes_continuation(self):
         page_two_requested = threading.Event()
