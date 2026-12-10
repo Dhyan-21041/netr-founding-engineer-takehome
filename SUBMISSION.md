@@ -6,7 +6,7 @@ The original assignment is in `Founding Engineer take-home — brief.docx`. This
 | --- | --- |
 | Part 1 CSV, all ten requested keywords at three locations | `Part 1/part1-search-results.csv`: 9,098 placements, 30 location/keyword combinations, all brands. This corresponds to the logged-in keyword-only collection by its counts. |
 | One selected brand | `Part 1/max-protein-focused-search-results.csv`: 970 Max Protein placements from brand-appended queries, with rows in 24 combinations. These are different searches from the ten exact keywords; do not treat the six absent combinations as validated empty results from this CSV alone. |
-| Part 1 code, raw examples, collection and checks | `Part 1/app/`, `Part 1/raw-samples/`, and `Part 1/methodology.md`. The root `app/` and `tests/` contain the runnable collectors and tests. The methodology documents the privacy, location, stock and completeness limitations. |
+| Part 1 code, raw examples, collection and checks | Root `app/` and `tests/`, `Part 1/raw-samples/`, and `Part 1/methodology.md`. The methodology documents the privacy, location, stock and completeness limitations. |
 | Part 2 crawler, storage, checks, dashboard and ask-box | `Part 2/`, especially `Part 2/README.md`, `app/`, and `tests/`. The database is intentionally excluded; run the mock and crawler as instructed. Persistent mock failures leave 55 page chains incomplete in the saved local run. |
 | Setup, choices, omissions and 40-store scaling | `Part 2/README.md`, including its scaling and remaining-work section. |
 | Evidence of answers | `Part 2/tests/test_analytics_ground_truth.py` and `Part 2/evaluations/`, explained in `Part 2/README.md`. Controlled tests are not proof of reliable interpretation by a live model. |
@@ -23,4 +23,4 @@ The original assignment is in `Founding Engineer take-home — brief.docx`. This
 
 ## Before sending
 
-Review and provide the relevant AI chat logs, remove credentials and private data, and add a truthful account of actual disagreements supported by those logs. Verify recipient access to the final revision. The proposed email is in `SUBMISSION_MESSAGE.md`; it has not been sent.
+Review and provide the relevant AI chat logs, remove credentials and private data, and add a truthful account of actual disagreements supported by those logs. Verify recipient access to the final revision. The email draft is retained locally outside the tracked submission and has not been sent.

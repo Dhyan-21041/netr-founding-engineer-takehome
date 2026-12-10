@@ -1,5 +1,7 @@
 # How I collected and checked the data
 
+Collector paths below are relative to the repository root; run its commands and tests from there.
+
 ## Scope and CSV files
 
 I chose **Max Protein** and searched ten keywords for each of three Bengaluru addresses: Koramangala 5th Block, ITPL Main Road in Whitefield, and Yelahanka New Town. A row represents one product placement in one search; the same product can appear more than once.

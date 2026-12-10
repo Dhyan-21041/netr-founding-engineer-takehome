@@ -5,7 +5,7 @@ Part 1 has two primary collector entry points for the same three-location, ten-k
 - **Logged-in capture:** `app/zepto.py` uses private headers captured from an existing authenticated browser session and calls the v3 search API. It does not perform login itself.
 - **Anonymous browser:** `app/zepto_browser_v1.py` opens a visible, logged-out Playwright browser to select a location and capture the initial v1 response, then requests subsequent pages directly.
 
-The modules `app/zepto_location.py`, `app/zepto_recovery.py`, and the optional `app/zepto_capsolver.py` support those two entry points. Keep their outputs and the private request capture separate. A new comparison across both methods is in progress; the earlier 30-run submission used the two methods at different locations, so it is not a complete head-to-head matrix.
+The modules `app/zepto_location.py`, `app/zepto_recovery.py`, and the optional `app/zepto_capsolver.py` support those two entry points. This root `app/` directory is the canonical Part 1 collector; run the commands below from the repository root. Keep outputs and private request captures separate.
 
 ## Requirements
 
@@ -116,4 +116,4 @@ python3 -m unittest discover -s tests -v
 
 All ten keywords were collected for the resolved Koramangala 5th Block and Yelahanka New Town points, and for a Garudachar Playa point accepted as a Whitefield-area context. Garudachar Playa's equivalence to ITPL Main Road, 560066 remains unverified. The Yelahanka v1 run returned 1,470 placements over 68 pages and used the same selected address and store-header fingerprint across keywords. Autocomplete-only responses and a differently selected location were preserved separately and excluded. Some requests returned HTTP 299 and were resumed after a fresh session; their meaning remains unverified. One empty v1 continuation page had a null layout, zero products, a matching current-page number, and a next page; it was saved as an empty page rather than an end flag. The collector preserves duplicate placements, records positions as returned, and excludes a separate out-of-stock widget pending validation. Sponsored tags, prices, stock and position should be checked against the site.
 
-See [PART1_RESEARCH.md](PART1_RESEARCH.md) and the accompanying end-to-end guide for observations and mapping details. The QuickShelf implementation and its run instructions are in [Part 2](Part%202/README.md). See [SUBMISSION.md](SUBMISSION.md) for the deliverable map and limitations.
+See [Part 1 methodology](Part%201/methodology.md) for collection and mapping details. The QuickShelf implementation and its run instructions are in [Part 2](Part%202/README.md). See [SUBMISSION.md](SUBMISSION.md) for the deliverable map and limitations.
