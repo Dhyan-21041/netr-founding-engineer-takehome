@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+.lavish/
 archive/
 
 # Local crawl artifacts may contain session or account-related data.
