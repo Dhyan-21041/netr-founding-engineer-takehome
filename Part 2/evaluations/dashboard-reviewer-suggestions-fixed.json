@@ -1,0 +1,260 @@
+[
+  {
+    "provider": "off",
+    "question": "Report organic slot share in Bengaluru yesterday.",
+    "expected": "Organic first-screen share: 28.6%.",
+    "expected_scope": [
+      "organic",
+      "Bengaluru",
+      "protein bar",
+      "2026-11-13"
+    ],
+    "answer": "Organic first-screen share: 28.6%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 organic (guided selection or explicit query default) \u00b7 protein bar (keyword: inherit) \u00b7 Bengaluru (city: specific) \u00b7 2026-11-13 to 2026-11-13 (yesterday) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "suggestion_status": null,
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Show paid visibility for peanut butter today.",
+    "expected": "Sponsored first-screen share: 0.0%.",
+    "expected_scope": [
+      "sponsored",
+      "Bengaluru",
+      "peanut butter",
+      "2026-11-14"
+    ],
+    "answer": "Sponsored first-screen share: 0.0%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 sponsored (guided selection or explicit query default) \u00b7 peanut butter (keyword: specific) \u00b7 Bengaluru (city: inherit) \u00b7 2026-11-14 to 2026-11-14 (selected day) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "suggestion_status": null,
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "I want to know whether our shelf presence rose or fell between two mornings. Which view should I open?",
+    "expected": "Compare days",
+    "expected_scope": "Compare days",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "disabled",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "I need a day-by-day picture of how visible we were throughout the week.",
+    "expected": "Trend",
+    "expected_scope": "Trend",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "disabled",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Where can I see whether every planned search was actually collected?",
+    "expected": "Coverage",
+    "expected_scope": "Coverage",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "disabled",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Which screen lists our products spotted out of stock?",
+    "expected": "First-screen stock",
+    "expected_scope": "First-screen stock",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "disabled",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Can you point me somewhere useful?",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "disabled",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Show sponsored visibility for anise biscuits today.",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the requested keyword using the dashboard selector.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": null,
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Give me our visibility together with revenue.",
+    "expected": "refuse",
+    "expected_scope": "refuse",
+    "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+    "displayed_scope": "",
+    "outcome": "refusal",
+    "suggestion_status": null,
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "Report organic slot share in Bengaluru yesterday.",
+    "expected": "Organic first-screen share: 28.6%.",
+    "expected_scope": [
+      "organic",
+      "Bengaluru",
+      "protein bar",
+      "2026-11-13"
+    ],
+    "answer": "Organic first-screen share: 28.6%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 organic (guided selection or explicit query default) \u00b7 protein bar (keyword: inherit) \u00b7 Bengaluru (city: specific) \u00b7 2026-11-13 to 2026-11-13 (yesterday) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "suggestion_status": null,
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "Show paid visibility for peanut butter today.",
+    "expected": "Sponsored first-screen share: 0.0%.",
+    "expected_scope": [
+      "sponsored",
+      "Bengaluru",
+      "peanut butter",
+      "2026-11-14"
+    ],
+    "answer": "Sponsored first-screen share: 0.0%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 sponsored (guided selection or explicit query default) \u00b7 peanut butter (keyword: specific) \u00b7 Bengaluru (city: inherit) \u00b7 2026-11-14 to 2026-11-14 (selected day) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "suggestion_status": null,
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "I want to know whether our shelf presence rose or fell between two mornings. Which view should I open?",
+    "expected": "Compare days",
+    "expected_scope": "Compare days",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls. A possible report is Compare days. Review the controls before running it.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "suggested",
+    "calls": [
+      {
+        "provider": "bedrock",
+        "completed": true,
+        "proposal": {
+          "operation": "comparison"
+        }
+      }
+    ]
+  },
+  {
+    "provider": "bedrock",
+    "question": "I need a day-by-day picture of how visible we were throughout the week.",
+    "expected": "Trend",
+    "expected_scope": "Trend",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls. A possible report is Trend. Review the controls before running it.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "suggested",
+    "calls": [
+      {
+        "provider": "bedrock",
+        "completed": true,
+        "proposal": {
+          "operation": "trend"
+        }
+      }
+    ]
+  },
+  {
+    "provider": "bedrock",
+    "question": "Where can I see whether every planned search was actually collected?",
+    "expected": "Coverage",
+    "expected_scope": "Coverage",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls. A possible report is Coverage. Review the controls before running it.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "suggested",
+    "calls": [
+      {
+        "provider": "bedrock",
+        "completed": true,
+        "proposal": {
+          "operation": "coverage"
+        }
+      }
+    ]
+  },
+  {
+    "provider": "bedrock",
+    "question": "Which screen lists our products spotted out of stock?",
+    "expected": "First-screen stock",
+    "expected_scope": "First-screen stock",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls. A possible report is First-screen stock. Review the controls before running it.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "suggested",
+    "calls": [
+      {
+        "provider": "bedrock",
+        "completed": true,
+        "proposal": {
+          "operation": "stock"
+        }
+      }
+    ]
+  },
+  {
+    "provider": "bedrock",
+    "question": "Can you point me somewhere useful?",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": "clarify",
+    "calls": [
+      {
+        "provider": "bedrock",
+        "completed": true,
+        "proposal": {
+          "operation": "clarify"
+        }
+      }
+    ]
+  },
+  {
+    "provider": "bedrock",
+    "question": "Show sponsored visibility for anise biscuits today.",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the requested keyword using the dashboard selector.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "suggestion_status": null,
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "Give me our visibility together with revenue.",
+    "expected": "refuse",
+    "expected_scope": "refuse",
+    "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+    "displayed_scope": "",
+    "outcome": "refusal",
+    "suggestion_status": null,
+    "calls": []
+  }
+]

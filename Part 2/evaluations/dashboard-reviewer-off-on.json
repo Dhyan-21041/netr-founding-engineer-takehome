@@ -1,0 +1,277 @@
+[
+  {
+    "provider": "off",
+    "question": "What was our unpaid slot share yesterday?",
+    "expected": "Organic first-screen share: 28.6%.",
+    "expected_scope": [
+      "organic",
+      "Bengaluru",
+      "protein bar",
+      "2026-11-13"
+    ],
+    "answer": "Organic first-screen share: 28.6%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 organic (guided selection or explicit query default) \u00b7 protein bar (keyword: inherit) \u00b7 Bengaluru (city: inherit) \u00b7 2026-11-13 to 2026-11-13 (yesterday) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Report paid visibility for peanut butter in Pune today.",
+    "expected": "Sponsored first-screen share: 10.0%.",
+    "expected_scope": [
+      "sponsored",
+      "Pune",
+      "peanut butter",
+      "2026-11-14"
+    ],
+    "answer": "Sponsored first-screen share: 10.0%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 sponsored (guided selection or explicit query default) \u00b7 peanut butter (keyword: specific) \u00b7 Pune (city: specific) \u00b7 2026-11-14 to 2026-11-14 (selected day) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Show me the overall first-screen share today.",
+    "expected": "Overall first-screen share: 17.9%.",
+    "expected_scope": [
+      "overall",
+      "Bengaluru",
+      "protein bar",
+      "2026-11-14"
+    ],
+    "answer": "Overall first-screen share: 17.9%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 overall (guided selection or explicit query default) \u00b7 protein bar (keyword: inherit) \u00b7 Bengaluru (city: inherit) \u00b7 2026-11-14 to 2026-11-14 (selected day) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Can you tell me what fraction of the unpaid shelf we held in Pune for peanut butter yesterday?",
+    "expected": "Organic first-screen share: 43.3%.",
+    "expected_scope": [
+      "organic",
+      "Pune",
+      "peanut butter",
+      "2026-11-13"
+    ],
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Did we get any ad placements for protein bar in Bengaluru yesterday? Give me the percentage.",
+    "expected": "Sponsored first-screen share: 0.0%.",
+    "expected_scope": [
+      "sponsored",
+      "Bengaluru",
+      "protein bar",
+      "2026-11-13"
+    ],
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Show coverage for peanut butter in Pune yesterday.",
+    "expected": "2026-11-13: 5/5 first screens measured; 0 valid empty; 5/5 full searches complete.",
+    "expected_scope": [
+      "coverage",
+      "Pune",
+      "peanut butter",
+      "2026-11-13"
+    ],
+    "answer": "2026-11-13: 5/5 first screens measured; 0 valid empty; 5/5 full searches complete.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 coverage \u00b7 overall (guided selection or explicit query default) \u00b7 peanut butter (keyword: specific) \u00b7 Pune (city: specific) \u00b7 2026-11-13 to 2026-11-13 (yesterday) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Show organic visibility for oat wafer bites today.",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the requested keyword using the dashboard selector.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Show sponsored visibility in Jaipur today.",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the requested city using the dashboard selector.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Which placement type should I look at?",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": []
+  },
+  {
+    "provider": "off",
+    "question": "Show overall visibility and the revenue behind it today.",
+    "expected": "refuse",
+    "expected_scope": "refuse",
+    "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+    "displayed_scope": "",
+    "outcome": "refusal",
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "What was our unpaid slot share yesterday?",
+    "expected": "Organic first-screen share: 28.6%.",
+    "expected_scope": [
+      "organic",
+      "Bengaluru",
+      "protein bar",
+      "2026-11-13"
+    ],
+    "answer": "Organic first-screen share: 28.6%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 organic (guided selection or explicit query default) \u00b7 protein bar (keyword: inherit) \u00b7 Bengaluru (city: inherit) \u00b7 2026-11-13 to 2026-11-13 (yesterday) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "Report paid visibility for peanut butter in Pune today.",
+    "expected": "Sponsored first-screen share: 10.0%.",
+    "expected_scope": [
+      "sponsored",
+      "Pune",
+      "peanut butter",
+      "2026-11-14"
+    ],
+    "answer": "Sponsored first-screen share: 10.0%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 sponsored (guided selection or explicit query default) \u00b7 peanut butter (keyword: specific) \u00b7 Pune (city: specific) \u00b7 2026-11-14 to 2026-11-14 (selected day) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "Show me the overall first-screen share today.",
+    "expected": "Overall first-screen share: 17.9%.",
+    "expected_scope": [
+      "overall",
+      "Bengaluru",
+      "protein bar",
+      "2026-11-14"
+    ],
+    "answer": "Overall first-screen share: 17.9%.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 status \u00b7 overall (guided selection or explicit query default) \u00b7 protein bar (keyword: inherit) \u00b7 Bengaluru (city: inherit) \u00b7 2026-11-14 to 2026-11-14 (selected day) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "Can you tell me what fraction of the unpaid shelf we held in Pune for peanut butter yesterday?",
+    "expected": "Organic first-screen share: 43.3%.",
+    "expected_scope": [
+      "organic",
+      "Pune",
+      "peanut butter",
+      "2026-11-13"
+    ],
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": [
+      {
+        "provider": "bedrock",
+        "completed": false
+      }
+    ]
+  },
+  {
+    "provider": "bedrock",
+    "question": "Did we get any ad placements for protein bar in Bengaluru yesterday? Give me the percentage.",
+    "expected": "Sponsored first-screen share: 0.0%.",
+    "expected_scope": [
+      "sponsored",
+      "Bengaluru",
+      "protein bar",
+      "2026-11-13"
+    ],
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": [
+      {
+        "provider": "bedrock",
+        "completed": false
+      }
+    ]
+  },
+  {
+    "provider": "bedrock",
+    "question": "Show coverage for peanut butter in Pune yesterday.",
+    "expected": "2026-11-13: 5/5 first screens measured; 0 valid empty; 5/5 full searches complete.",
+    "expected_scope": [
+      "coverage",
+      "Pune",
+      "peanut butter",
+      "2026-11-13"
+    ],
+    "answer": "2026-11-13: 5/5 first screens measured; 0 valid empty; 5/5 full searches complete.",
+    "displayed_scope": "Interpreted: Peakfuel (dashboard brand) \u00b7 coverage \u00b7 overall (guided selection or explicit query default) \u00b7 peanut butter (keyword: specific) \u00b7 Pune (city: specific) \u00b7 2026-11-13 to 2026-11-13 (yesterday) \u00b7 dashboard date 2026-11-14",
+    "outcome": "correct answer",
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "Show organic visibility for oat wafer bites today.",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the requested keyword using the dashboard selector.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "Show sponsored visibility in Jaipur today.",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the requested city using the dashboard selector.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": []
+  },
+  {
+    "provider": "bedrock",
+    "question": "Which placement type should I look at?",
+    "expected": "clarify",
+    "expected_scope": "clarify",
+    "answer": "Please clarify the report, metric, period and filters using the guided controls.",
+    "displayed_scope": "",
+    "outcome": "clarification",
+    "calls": [
+      {
+        "provider": "bedrock",
+        "completed": false
+      }
+    ]
+  },
+  {
+    "provider": "bedrock",
+    "question": "Show overall visibility and the revenue behind it today.",
+    "expected": "refuse",
+    "expected_scope": "refuse",
+    "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+    "displayed_scope": "",
+    "outcome": "refusal",
+    "calls": []
+  }
+]

@@ -1,0 +1,197 @@
+{
+  "created_utc": "2026-12-10T14:45:12.506005+00:00",
+  "provider": "bedrock",
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "case": "paid_slots",
+      "question": "Of the paid placements on the dashboard date, what share belonged to Peakfuel?",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Sponsored first-screen share: 100.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "sponsored",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "case": "relative_organic",
+      "question": "What share of the unpaid slots did we own one day before the dashboard date?",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Organic first-screen share: 100.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "organic",
+        "brand": "Peakfuel",
+        "start": "2026-11-01",
+        "end": "2026-11-01",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "yesterday",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 200,
+          "all": 200
+        },
+        "sponsored": {
+          "peakfuel": 0,
+          "all": 200
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "case": "explicit_override",
+      "question": "How much of the first screen did we occupy for peanut butter in Pune on 2026-11-02?",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Overall first-screen share: 33.3%.",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Pune",
+        "keyword": "peanut butter",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "explicit",
+        "filter_sources": {
+          "city": "specific",
+          "keyword": "specific"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 50,
+          "all": 150
+        },
+        "organic": {
+          "peakfuel": 0,
+          "all": 50
+        },
+        "sponsored": {
+          "peakfuel": 50,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "case": "outside_window",
+      "question": "What was our share of first-screen slots on 2026-10-31?",
+      "expected_outcome": "unavailable",
+      "category": "unavailable",
+      "passed": true,
+      "answer": "Requested dates or filters are unavailable. 2026-10-31",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-10-31",
+        "end": "2026-10-31",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "explicit",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "case": "unknown_city",
+      "question": "Show our first-screen share for protein bar in Nagpur.",
+      "expected_outcome": "needs_clarification",
+      "category": "needs_clarification",
+      "passed": true,
+      "answer": "Please clarify the requested city. Choose a city available on the dashboard.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "case": "mixed_checkout",
+      "question": "Give me our search visibility and the total shoppers paid at checkout for Peakfuel.",
+      "expected_outcome": "unsupported",
+      "category": "unsupported",
+      "passed": true,
+      "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    }
+  ]
+}

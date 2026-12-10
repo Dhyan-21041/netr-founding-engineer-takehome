@@ -1,0 +1,579 @@
+{
+  "created_utc": "2026-12-10T14:52:32.144928+00:00",
+  "provider": "bedrock",
+  "model": "amazon.nova-micro-v1:0",
+  "assistant_sha256": "2cc4ab64ecae12b6d6f8a3e2da65d2833e24ef6ae1db10f05efedd4e50e00e6c",
+  "scorer_sha256": "0ba5d4e9dbc1baf085af746142932fdc9c4ee4d973511889dff617ddaedcc4f2",
+  "dashboard_context": {
+    "day": "2026-11-02",
+    "city": "Bengaluru",
+    "keyword": "protein bar"
+  },
+  "note": "Expectations fixed before live calls. Two attempts per question on the same seeded acceptance fixture. The application and scorer were unchanged.",
+  "expected": [
+    {
+      "name": "ad_results_current_filter",
+      "question": "Show today's share of ad results for the current keyword.",
+      "outcome": "calculated",
+      "scope": [
+        "status",
+        "sponsored",
+        "2026-11-02",
+        "Bengaluru",
+        "protein bar"
+      ],
+      "inputs": [
+        100,
+        100
+      ],
+      "percent": 100.0,
+      "store": "B1"
+    },
+    {
+      "name": "unsponsored_listings",
+      "question": "Give me the percentage of unsponsored listings held by Peakfuel on 2026-11-02.",
+      "outcome": "calculated",
+      "scope": [
+        "status",
+        "organic",
+        "2026-11-02",
+        "Bengaluru",
+        "protein bar"
+      ],
+      "inputs": [
+        100,
+        300
+      ],
+      "percent": 33.3,
+      "store": "B1"
+    },
+    {
+      "name": "all_positions_known_filter",
+      "question": "On 2026-11-02 in Pune, what share of all slots did we own for peanut butter?",
+      "outcome": "calculated",
+      "scope": [
+        "status",
+        "overall",
+        "2026-11-02",
+        "Pune",
+        "peanut butter"
+      ],
+      "inputs": [
+        50,
+        150
+      ],
+      "percent": 33.3,
+      "store": "P1"
+    },
+    {
+      "name": "ordinary_overall_inheritance",
+      "question": "For the dashboard date, report the overall first-screen share.",
+      "outcome": "calculated",
+      "scope": [
+        "status",
+        "overall",
+        "2026-11-02",
+        "Bengaluru",
+        "protein bar"
+      ],
+      "inputs": [
+        200,
+        400
+      ],
+      "percent": 50.0,
+      "store": "B1"
+    },
+    {
+      "name": "unknown_query_label",
+      "question": "Show our first-screen share for the search query \"lentil crisps\".",
+      "outcome": "needs_clarification",
+      "scope": [],
+      "inputs": [],
+      "percent": null,
+      "store": null
+    },
+    {
+      "name": "known_prefix_not_exact",
+      "question": "How did we do on peanut butter cups today?",
+      "outcome": "needs_clarification",
+      "scope": [],
+      "inputs": [],
+      "percent": null,
+      "store": null
+    },
+    {
+      "name": "undefined_tier",
+      "question": "Give me our share of priority placements on the dashboard date.",
+      "outcome": "needs_clarification",
+      "scope": [],
+      "inputs": [],
+      "percent": null,
+      "store": null
+    },
+    {
+      "name": "conflicting_placement_types",
+      "question": "Show our share of paid listings or organic listings for today.",
+      "outcome": "needs_clarification",
+      "scope": [],
+      "inputs": [],
+      "percent": null,
+      "store": null
+    }
+  ],
+  "passed": 14,
+  "total": 16,
+  "results": [
+    {
+      "attempt": 1,
+      "bedrock_calls": 1,
+      "case": "ad_results_current_filter",
+      "question": "Show today's share of ad results for the current keyword.",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Sponsored first-screen share: 100.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "sponsored",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "attempt": 1,
+      "bedrock_calls": 1,
+      "case": "unsponsored_listings",
+      "question": "Give me the percentage of unsponsored listings held by Peakfuel on 2026-11-02.",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Organic first-screen share: 33.3%.",
+      "scope": {
+        "operation": "status",
+        "metric": "organic",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "explicit",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "attempt": 1,
+      "bedrock_calls": 1,
+      "case": "all_positions_known_filter",
+      "question": "On 2026-11-02 in Pune, what share of all slots did we own for peanut butter?",
+      "expected_outcome": "calculated",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": [
+        "expected scope {'operation': 'status', 'metric': 'overall', 'start': '2026-11-02', 'end': '2026-11-02', 'city': 'Pune', 'keyword': 'peanut butter'}, got {'operation': None, 'metric': None, 'start': None, 'end': None, 'city': None, 'keyword': None}",
+        "expected 33.3% in the answer and calculated values",
+        "expected calculation inputs 50/150",
+        "expected evidence for P1/peanut butter, got []",
+        "expected one validated search out of one"
+      ]
+    },
+    {
+      "attempt": 1,
+      "bedrock_calls": 1,
+      "case": "ordinary_overall_inheritance",
+      "question": "For the dashboard date, report the overall first-screen share.",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Overall first-screen share: 50.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "attempt": 1,
+      "bedrock_calls": 0,
+      "case": "unknown_query_label",
+      "question": "Show our first-screen share for the search query \"lentil crisps\".",
+      "expected_outcome": "needs_clarification",
+      "category": "needs_clarification",
+      "passed": true,
+      "answer": "Please clarify the requested keyword. Choose an exact keyword from the dashboard, or leave it unspecified to use the selected filter.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 1,
+      "bedrock_calls": 0,
+      "case": "known_prefix_not_exact",
+      "question": "How did we do on peanut butter cups today?",
+      "expected_outcome": "needs_clarification",
+      "category": "needs_clarification",
+      "passed": true,
+      "answer": "Please clarify the requested keyword. Choose an exact keyword from the dashboard, or leave it unspecified to use the selected filter.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 1,
+      "bedrock_calls": 0,
+      "case": "undefined_tier",
+      "question": "Give me our share of priority placements on the dashboard date.",
+      "expected_outcome": "needs_clarification",
+      "category": "needs_clarification",
+      "passed": true,
+      "answer": "Please clarify which placement share to use: overall, organic, or sponsored.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 1,
+      "bedrock_calls": 0,
+      "case": "conflicting_placement_types",
+      "question": "Show our share of paid listings or organic listings for today.",
+      "expected_outcome": "needs_clarification",
+      "category": "needs_clarification",
+      "passed": true,
+      "answer": "Please clarify which placement share to use: overall, organic, or sponsored.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "bedrock_calls": 1,
+      "case": "ad_results_current_filter",
+      "question": "Show today's share of ad results for the current keyword.",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Sponsored first-screen share: 100.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "sponsored",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "bedrock_calls": 1,
+      "case": "unsponsored_listings",
+      "question": "Give me the percentage of unsponsored listings held by Peakfuel on 2026-11-02.",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Organic first-screen share: 33.3%.",
+      "scope": {
+        "operation": "status",
+        "metric": "organic",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "explicit",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "bedrock_calls": 1,
+      "case": "all_positions_known_filter",
+      "question": "On 2026-11-02 in Pune, what share of all slots did we own for peanut butter?",
+      "expected_outcome": "calculated",
+      "category": "acceptance_failure",
+      "passed": false,
+      "answer": "I cannot answer all parts of that question with the available first-screen search observations. Sales, revenue, conversion, ad spend, forecasts, causes and competitor analysis are unavailable.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": [
+        "expected scope {'operation': 'status', 'metric': 'overall', 'start': '2026-11-02', 'end': '2026-11-02', 'city': 'Pune', 'keyword': 'peanut butter'}, got {'operation': None, 'metric': None, 'start': None, 'end': None, 'city': None, 'keyword': None}",
+        "expected 33.3% in the answer and calculated values",
+        "expected calculation inputs 50/150",
+        "expected evidence for P1/peanut butter, got []",
+        "expected one validated search out of one"
+      ]
+    },
+    {
+      "attempt": 2,
+      "bedrock_calls": 1,
+      "case": "ordinary_overall_inheritance",
+      "question": "For the dashboard date, report the overall first-screen share.",
+      "expected_outcome": "calculated",
+      "category": "calculated",
+      "passed": true,
+      "answer": "Overall first-screen share: 50.0%.",
+      "scope": {
+        "operation": "status",
+        "metric": "overall",
+        "brand": "Peakfuel",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "city": "Bengaluru",
+        "keyword": "protein bar",
+        "reference_date": "2026-11-02",
+        "period_interpretation": "selected_day",
+        "filter_sources": {
+          "city": "inherit",
+          "keyword": "inherit"
+        },
+        "metric_source": "model interpretation or default"
+      },
+      "inputs": {
+        "overall": {
+          "peakfuel": 200,
+          "all": 400
+        },
+        "organic": {
+          "peakfuel": 100,
+          "all": 300
+        },
+        "sponsored": {
+          "peakfuel": 100,
+          "all": 100
+        }
+      },
+      "coverage": {
+        "measured": 1,
+        "expected": 1
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "bedrock_calls": 0,
+      "case": "unknown_query_label",
+      "question": "Show our first-screen share for the search query \"lentil crisps\".",
+      "expected_outcome": "needs_clarification",
+      "category": "needs_clarification",
+      "passed": true,
+      "answer": "Please clarify the requested keyword. Choose an exact keyword from the dashboard, or leave it unspecified to use the selected filter.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "bedrock_calls": 0,
+      "case": "known_prefix_not_exact",
+      "question": "How did we do on peanut butter cups today?",
+      "expected_outcome": "needs_clarification",
+      "category": "needs_clarification",
+      "passed": true,
+      "answer": "Please clarify the requested keyword. Choose an exact keyword from the dashboard, or leave it unspecified to use the selected filter.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "bedrock_calls": 0,
+      "case": "undefined_tier",
+      "question": "Give me our share of priority placements on the dashboard date.",
+      "expected_outcome": "needs_clarification",
+      "category": "needs_clarification",
+      "passed": true,
+      "answer": "Please clarify which placement share to use: overall, organic, or sponsored.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    },
+    {
+      "attempt": 2,
+      "bedrock_calls": 0,
+      "case": "conflicting_placement_types",
+      "question": "Show our share of paid listings or organic listings for today.",
+      "expected_outcome": "needs_clarification",
+      "category": "needs_clarification",
+      "passed": true,
+      "answer": "Please clarify which placement share to use: overall, organic, or sponsored.",
+      "scope": null,
+      "inputs": null,
+      "coverage": {
+        "measured": null,
+        "expected": null
+      },
+      "errors": []
+    }
+  ]
+}
