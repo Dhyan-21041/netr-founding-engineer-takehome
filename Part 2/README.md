@@ -2,6 +2,34 @@
 
 The crawler and quality checks are implemented and exercised against the supplied QuickShelf mock. The dashboard is available locally. The AI ask-box remains an experimental prototype; live model checks have exposed interpretation errors. See [the submission map](SUBMISSION.md) for outstanding evidence and submission limitations.
 
+## Architecture and how it works
+
+```mermaid
+flowchart LR
+    M[QuickShelf mock API] --> C[Crawler: metadata and page tasks]
+    C -->|validated page, rows, status and continuation| D[(SQLite)]
+    D --> Q[Quality checks and coverage]
+    D --> A[Shared analytics]
+    Q --> A
+    A --> S[Local dashboard server]
+    S --> U[Browser: dashboard and ask-box]
+    U --> I[Question interpretation and scope checks]
+    I -->|supported scope| A
+    I -. optional interpretation .-> P[Configured model provider]
+    A -->|calculated figures and evidence| U
+```
+
+The crawler discovers store and keyword metadata, schedules the requested days, and saves each validated page and its continuation atomically. On restart it skips accepted pages and retries failed tasks. The checker reconciles saved responses and rows and separates valid empty searches from failed or missing data. Shared analytics applies the quality rules to dashboard and ask-box calculations. The model can propose a question's interpretation, but application code validates scope and calculates figures; inspect the displayed interpretation and evidence because the model can misunderstand a question. `app/storage.py` describes a proposed run-scoped schema and is not the crawler's active storage path.
+
+## Quick start
+
+1. From `Part 2/`, start `python3 quickshelf_mock.py` in one terminal.
+2. In a second terminal, run `python3 -m app.crawl --days 2026-11-14`, then `python3 -m app.quality --summary`. Run `python3 -m app.crawl` to collect the full window; rerun the same command to resume.
+3. In another terminal, run `python3 -m app.server` and open [http://127.0.0.1:8000](http://127.0.0.1:8000). Choose a date, city and keyword, then inspect coverage and the evidence before interpreting a metric. Try “How did we do on protein bar this week?” in the ask-box.
+4. For model-interpreted questions, configure and select a provider as described below. Some supported questions work with **No model** selected. Run `python3 -m unittest discover -s tests -v` to check the implementation.
+
+The full crawl and quality checker can exit nonzero because the supplied mock persistently fails some later pages. Check the report rather than treating those searches as empty; first-screen metrics can still use validated first pages.
+
 ## Run the pipeline
 
 Requires Python 3.10+ on macOS or Linux, with SQLite JSON functions available, and a modern browser. The mock, crawler, checker, and dashboard use the Python standard library. Node.js is optional for the HTML-escaping test; without it that test is skipped. The integration tests need permission to bind a local port.

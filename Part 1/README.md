@@ -7,13 +7,32 @@ Part 1 has two primary collector entry points for the same three-location, ten-k
 
 The modules `app/zepto_location.py`, `app/zepto_recovery.py`, and the optional `app/zepto_capsolver.py` support those two entry points. Run the commands below from the `Part 1/` directory. Keep outputs and private request captures separate.
 
+## Architecture and data flow
+
+```mermaid
+flowchart LR
+    A[Private session headers] --> B[Location resolver]
+    B --> C[v3 direct search via curl]
+    D[Visible browser: location and first v1 response] --> E[v1 continuation via curl]
+    C --> F[Validate and extract ranked product cards]
+    E --> F
+    F --> G[Page JSON and checkpoint]
+    G --> H[results.csv and status.json]
+    G -. resume next page .-> C
+    G -. resume next page .-> E
+```
+
+The v3 path resolves the selected location and supplies store context to direct requests. The v1 path uses a browser only to bootstrap location and capture page zero; subsequent pages are direct requests. Both use the extraction and recovery modules to validate pages, preserve positions, and checkpoint progress. The returned end flag marks the end of the endpoint's page chain, not proof that the full catalogue was exposed.
+
+For the submitted results, open `part1-search-results.csv` for the ten exact keyword searches and `max-protein-focused-search-results.csv` for the separate brand-appended searches. See [methodology.md](methodology.md) for collection details and caveats. Each collector invocation handles one location and keyword; repeating the matrix and combining results is a separate operation, not an included batch command.
+
 ## Requirements
 
-Python 3.11+ and `curl` on macOS or Linux (the run lock uses POSIX file locking). A privately stored, user-supplied Zepto request capture is required. Session credentials and private local crawl data are excluded from Git; sanitized samples are included in `Part 1/raw-samples/`.
+Python 3.11+ and `curl` on macOS or Linux (the run lock uses POSIX file locking). The v3 method requires a privately stored, user-supplied Zepto request capture. The v1 method additionally requires Playwright and a supported browser. Session credentials and private local crawl data are excluded from Git; sanitized samples are included in `raw-samples/`.
 
 ## Run a search
 
-Capture a successful request to Zepto's `POST /user-search-service/api/v3/search`. Use the private `data/zepto_private/request-capture.txt` template and copy values from DevTools Request Headers. Blank fields are omitted, and additional headers can be added as `Header-Name: value`. The original alternating header-name and value capture format remains supported. Keep it private and outside the repository. The script does not log in itself. Without `--address`, the capture must already use the intended delivery context.
+Capture a successful request to Zepto's `POST /user-search-service/api/v3/search`. Create a private text file with DevTools request headers as `Header-Name: value` lines, including the required session cookies. The original alternating header-name and value capture format is also supported. The earlier private capture is not included in the repository. Keep the file private and outside the repository. The script does not log in itself. Without `--address`, the capture must already use the intended delivery context.
 
 To inspect address suggestions directly, run:
 
