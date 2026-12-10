@@ -1,6 +1,6 @@
 # QuickShelf: collection, storage and checks
 
-This folder is work in progress for Part 2. The crawler and quality checks are implemented and exercised against the supplied QuickShelf mock. The dashboard is available locally. The AI ask-box remains an experimental prototype; live model checks have exposed interpretation errors.
+The crawler and quality checks are implemented and exercised against the supplied QuickShelf mock. The dashboard is available locally. The AI ask-box remains an experimental prototype; live model checks have exposed interpretation errors. See [the submission map](../SUBMISSION.md) for outstanding evidence and submission limitations.
 
 ## Run the pipeline
 
@@ -56,9 +56,11 @@ In the local run, the API supplied 12 stores and 12 keywords over 14 days: 2,016
 
 All 5,602 accepted pages matched the mock's deterministic generated search results in an independent local comparison (`python3 tests/verify_mock_data.py`). SQLite's integrity check passed. In a separate small live test, the crawler was forcibly killed after committing one page; a restart preserved that page and completed all three pages with no duplicate positions. The automated suite covers validation, reconciliation, analytics, retries, restart and report gating. These checks do not prove arbitrary failures are handled correctly in every environment.
 
-## Remaining work
+## Scaling and remaining work
 
-Document the scaling design and actual disagreements with AI-generated work, and assemble reviewed AI chat logs. Do not represent this folder as a finished Part 2 submission yet.
+At 40 stores × 150 keywords × four collections daily, schedule 24,000 searches per day plus continuation requests. Use immutable run IDs and metadata/configuration snapshots, durable page tasks with leases, bounded retries and a shared rate-limit gate. Atomically persist each accepted raw response, normalized rows and continuation; use idempotent keys and retain attempt history. A scheduler should distinguish an incomplete run from a closed one, alert on freshness and coverage, and publish only quality-qualified metrics. Move beyond SQLite and the process-local lock to shared transactional storage and a coordinated queue when multiple workers are needed. Size concurrency from observed latency and quotas, not the search count alone; monitor backlog, failures and provider limits. These are proposed changes, not implemented capabilities.
+
+The active schema cannot preserve multiple runs of the same day; `app/storage.py` is only a proposed schema. Complete run identity, immutable snapshots and distributed coordination remain unimplemented. The requested AI chat logs and a verified account of actual disagreements have not been assembled; see the submission map. Do not infer that tests demonstrate reliable answers to arbitrary questions.
 
 ## First-screen metrics and tracked products
 

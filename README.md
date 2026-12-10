@@ -9,7 +9,7 @@ The modules `app/zepto_location.py`, `app/zepto_recovery.py`, and the optional `
 
 ## Requirements
 
-Python 3.10+ and `curl` on macOS or Linux (the run lock uses POSIX file locking). A privately stored, user-supplied Zepto request capture is required. Session credentials, local crawl data and raw responses are excluded from Git.
+Python 3.11+ and `curl` on macOS or Linux (the run lock uses POSIX file locking). A privately stored, user-supplied Zepto request capture is required. Session credentials and private local crawl data are excluded from Git; sanitized samples are included in `Part 1/raw-samples/`.
 
 ## Run a search
 
@@ -116,4 +116,4 @@ python3 -m unittest discover -s tests -v
 
 All ten keywords were collected for the resolved Koramangala 5th Block and Yelahanka New Town points, and for a Garudachar Playa point accepted as a Whitefield-area context. Garudachar Playa's equivalence to ITPL Main Road, 560066 remains unverified. The Yelahanka v1 run returned 1,470 placements over 68 pages and used the same selected address and store-header fingerprint across keywords. Autocomplete-only responses and a differently selected location were preserved separately and excluded. Some requests returned HTTP 299 and were resumed after a fresh session; their meaning remains unverified. One empty v1 continuation page had a null layout, zero products, a matching current-page number, and a next page; it was saved as an empty page rather than an end flag. The collector preserves duplicate placements, records positions as returned, and excludes a separate out-of-stock widget pending validation. Sponsored tags, prices, stock and position should be checked against the site.
 
-See [PART1_RESEARCH.md](PART1_RESEARCH.md) and the accompanying end-to-end guide for observations and mapping details. The removed QuickShelf Part 2 prototype is stored locally in an ignored archive and is not included in this repository; Part 2 remains a requirement of the original brief.
+See [PART1_RESEARCH.md](PART1_RESEARCH.md) and the accompanying end-to-end guide for observations and mapping details. The QuickShelf implementation and its run instructions are in [Part 2](Part%202/README.md). See [SUBMISSION.md](SUBMISSION.md) for the deliverable map and limitations.
