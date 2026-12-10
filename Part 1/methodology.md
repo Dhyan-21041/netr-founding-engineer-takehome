@@ -1,6 +1,6 @@
 # How I collected and checked the data
 
-Collector paths below are relative to the repository root; run its commands and tests from there.
+Collector paths below are relative to `Part 1/`; run its commands and tests from that directory.
 
 ## Scope and CSV files
 

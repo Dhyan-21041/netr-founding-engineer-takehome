@@ -5,7 +5,7 @@ Part 1 has two primary collector entry points for the same three-location, ten-k
 - **Logged-in capture:** `app/zepto.py` uses private headers captured from an existing authenticated browser session and calls the v3 search API. It does not perform login itself.
 - **Anonymous browser:** `app/zepto_browser_v1.py` opens a visible, logged-out Playwright browser to select a location and capture the initial v1 response, then requests subsequent pages directly.
 
-The modules `app/zepto_location.py`, `app/zepto_recovery.py`, and the optional `app/zepto_capsolver.py` support those two entry points. This root `app/` directory is the canonical Part 1 collector; run the commands below from the repository root. Keep outputs and private request captures separate.
+The modules `app/zepto_location.py`, `app/zepto_recovery.py`, and the optional `app/zepto_capsolver.py` support those two entry points. Run the commands below from the `Part 1/` directory. Keep outputs and private request captures separate.
 
 ## Requirements
 
@@ -42,7 +42,7 @@ This run reused an existing authenticated browser session. The collector did **n
 4. **Run sequentially.** A temporary operator script at `/private/tmp/netr_logged_batch.py` invoked `python3 -m app.zepto` once per keyword, one search at a time, in this order: Koramangala 5th Block, ITPL Main Road Whitefield, and Yelahanka New Town; within each location it used protein bar, peanut butter, greek yogurt, cold coffee, energy drink, dark chocolate, muesli, ice cream, chips, and paneer. Each output was stored under `data/zepto_private/comparison-20261209/logged-in/<location>/<keyword>/`. The script skipped completed searches, resumed existing incomplete directories, waited for the shared location-parent pacing state, and stopped on a collector error. This temporary script is an operational aid, not one of the two main code files or a committed batch feature.
 5. **Check context and recover.** The collector saved redacted page JSON, `results.csv`, `status.json`, and `checkpoint.json` after each accepted page. Its locks and atomic writes protect the saved state. It checks the resolved location identity and a hash of relevant store headers on resume. After each completed keyword, the operator script also compared its location and store fingerprints to that location's first keyword. During Koramangala, the selected address stayed the same but the store fingerprint changed before ice cream; that and later differing runs were retained and flagged. These checks do not prove that results across keywords share an identical store context or snapshot.
 
-A representative single-keyword command, run from the repository root, is:
+A representative single-keyword command, run from `Part 1/`, is:
 
 ```sh
 python3 -m app.zepto \
@@ -116,4 +116,4 @@ python3 -m unittest discover -s tests -v
 
 All ten keywords were collected for the resolved Koramangala 5th Block and Yelahanka New Town points, and for a Garudachar Playa point accepted as a Whitefield-area context. Garudachar Playa's equivalence to ITPL Main Road, 560066 remains unverified. The Yelahanka v1 run returned 1,470 placements over 68 pages and used the same selected address and store-header fingerprint across keywords. Autocomplete-only responses and a differently selected location were preserved separately and excluded. Some requests returned HTTP 299 and were resumed after a fresh session; their meaning remains unverified. One empty v1 continuation page had a null layout, zero products, a matching current-page number, and a next page; it was saved as an empty page rather than an end flag. The collector preserves duplicate placements, records positions as returned, and excludes a separate out-of-stock widget pending validation. Sponsored tags, prices, stock and position should be checked against the site.
 
-See [Part 1 methodology](Part%201/methodology.md) for collection and mapping details. The QuickShelf implementation and its run instructions are in [Part 2](Part%202/README.md). See [SUBMISSION.md](SUBMISSION.md) for the deliverable map and limitations.
+See [methodology](methodology.md) for collection and mapping details. The QuickShelf implementation and its run instructions are in [Part 2](../Part%202/README.md). See [the submission map](../Part%202/SUBMISSION.md) for deliverables and limitations.

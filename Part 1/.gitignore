@@ -1,6 +1,11 @@
 *
 !.gitignore
 !methodology.md
+!README.md
+!app/
+!app/*.py
+!tests/
+!tests/*.py
 !part1-search-results.csv
 !max-protein-focused-search-results.csv
 !raw-samples/

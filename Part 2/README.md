@@ -1,6 +1,6 @@
 # QuickShelf: collection, storage and checks
 
-The crawler and quality checks are implemented and exercised against the supplied QuickShelf mock. The dashboard is available locally. The AI ask-box remains an experimental prototype; live model checks have exposed interpretation errors. See [the submission map](../SUBMISSION.md) for outstanding evidence and submission limitations.
+The crawler and quality checks are implemented and exercised against the supplied QuickShelf mock. The dashboard is available locally. The AI ask-box remains an experimental prototype; live model checks have exposed interpretation errors. See [the submission map](SUBMISSION.md) for outstanding evidence and submission limitations.
 
 ## Run the pipeline
 
@@ -132,7 +132,7 @@ python3 -m app.server
 Use your own values and an API-accessible Responses-compatible model. Do not commit the key. An API key alone does not select a model. Bedrock additionally requires a region and model access. Provider calls require internet access and may incur charges. Questions handled locally can be answered even if a provider is unavailable; a calculated answer alone does not verify the key. If a model summary fails after a calculation, the dashboard labels the deterministic fallback. For a model-interpreted question, provider errors appear in the answer area.
 
 
-Select the provider in the ask-box; each provider uses the same validated analytical service. Configure only the provider you need in the shell running the dashboard. The server loads nonempty settings from the workspace-root `.env` at startup without overriding values already in the environment. Do not commit credentials. Model IDs must be supported by the chosen provider and enabled for your account.
+Select the provider in the ask-box; each provider uses the same validated analytical service. Configure only the provider you need in the shell running the dashboard. Alternatively, copy `Part 2/.env.example` to `.env` at the repository root and configure it there. The server loads nonempty settings from that root `.env` at startup without overriding values already in the environment. Do not commit credentials. Model IDs must be supported by the chosen provider and enabled for your account.
 
 | Provider | Server environment configuration |
 | --- | --- |

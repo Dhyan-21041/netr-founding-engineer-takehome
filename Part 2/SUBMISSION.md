@@ -1,12 +1,12 @@
 # Submission map and audit notes
 
-The original assignment is in `Founding Engineer take-home — brief.docx`. This map describes the files in this checkout and the known gaps; it does not assert that the submission is complete.
+The original assignment is in `Part 2/Founding Engineer take-home — brief.docx`. Paths in this map are relative to the repository root. This map describes the files in this checkout and the known gaps; it does not assert that the submission is complete.
 
 | Requested item | Location and qualification |
 | --- | --- |
 | Part 1 CSV, all ten requested keywords at three locations | `Part 1/part1-search-results.csv`: 9,098 placements, 30 location/keyword combinations, all brands. This corresponds to the logged-in keyword-only collection by its counts. |
 | One selected brand | `Part 1/max-protein-focused-search-results.csv`: 970 Max Protein placements from brand-appended queries, with rows in 24 combinations. These are different searches from the ten exact keywords; do not treat the six absent combinations as validated empty results from this CSV alone. |
-| Part 1 code, raw examples, collection and checks | Root `app/` and `tests/`, `Part 1/raw-samples/`, and `Part 1/methodology.md`. The methodology documents the privacy, location, stock and completeness limitations. |
+| Part 1 code, raw examples, collection and checks | `Part 1/app/`, `Part 1/tests/`, `Part 1/raw-samples/`, and `Part 1/methodology.md`. The methodology documents the privacy, location, stock and completeness limitations. |
 | Part 2 crawler, storage, checks, dashboard and ask-box | `Part 2/`, especially `Part 2/README.md`, `app/`, and `tests/`. The database is intentionally excluded; run the mock and crawler as instructed. Persistent mock failures leave 55 page chains incomplete in the saved local run. |
 | Setup, choices, omissions and 40-store scaling | `Part 2/README.md`, including its scaling and remaining-work section. |
 | Evidence of answers | `Part 2/tests/test_analytics_ground_truth.py` and `Part 2/evaluations/`, explained in `Part 2/README.md`. Controlled tests are not proof of reliable interpretation by a live model. |
