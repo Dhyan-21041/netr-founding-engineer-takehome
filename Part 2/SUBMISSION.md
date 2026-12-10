@@ -19,7 +19,7 @@ The original assignment is in `Part 2/Founding Engineer take-home — brief.docx
 - Part 2's 79 tests passed with Python 3.10. The local saved database quality summary reported 2,016 valid first pages, including 70 valid empty searches, and 1,961 complete of 2,016 page chains. The quality command exited 1 because 55 chains were incomplete. The independent mock-data comparison checked 5,602 accepted pages with zero mismatches and SQLite integrity `ok`.
 - These checks used an existing local database, which is not included in Git. This audit did not perform a new full crawl or a new live model evaluation. The documented prior model evaluations found failures and are not an accuracy guarantee.
 - The active crawler lacks run-scoped identity and cannot retain four independent observations for the same day. The dashboard uses eligible first pages, and the checks cannot prove that the upstream source omitted no data. Location suggestions are not independent proof of exact delivery points.
-- The branch's Part 2 PR was already merged. The final audit changes need to be published separately. Private GitHub access must be granted to the recipient or a reviewed zip shared as instructed in the brief.
+- Private GitHub access must be granted to the recipient or a reviewed zip shared as instructed in the brief. This map is included in the repository; verify the recipient can access the final revision.
 
 ## Before sending
 

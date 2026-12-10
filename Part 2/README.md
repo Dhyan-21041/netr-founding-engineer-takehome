@@ -72,6 +72,17 @@ For a step-by-step walkthrough, see [BROWSER_TESTING.md](BROWSER_TESTING.md).
 
 ## Design and trust checks
 
+### Main choices and why
+
+- **A local modular monolith and SQLite:** the mock runs on one machine, so a standard-library service and transactional database keep setup small and allow page data and progress to be committed together. This choice does not provide distributed coordination or repeated-run history.
+- **Page-level checkpoints and bounded retries:** the crawler can resume without repeating accepted pages and can leave persistently failing continuations visible. A process-wide cooldown coordinates local workers after a 429; it does not coordinate separate machines.
+- **Quality-gated first-screen metrics:** first pages can answer first-screen questions even when later pages fail. Coverage and complete-chain counts are shown separately, and missing or invalid searches are not silently counted as zero. The checks establish internal consistency, not upstream truth.
+- **Shared deterministic analytics for the dashboard and ask-box:** application code calculates metrics from eligible observations; model interpretation is validated and shown for review. This limits invented figures but cannot guarantee that the model understood the question.
+
+### AI-code disagreements and chat logs
+
+The brief asks for specific disagreements with AI-generated code and the AI chat logs. A reviewed, evidence-backed account and the relevant logs are **not yet included**. Development records exist locally, but they have not been assembled and checked for private information. The limitations and proposed changes below are technical assessments, not a substitute for a verified account of who disagreed with what.
+
 The crawler builds a store × keyword × day manifest from the metadata endpoints and schedules page 1. It validates response identity, required fields, row types, position sequence, page length, total and continuation flag. A page's response, extracted rows, status and next-page task are committed together in SQLite. A successful page is never re-requested on resume; a failure is retained and retried on the next invocation. Each request has at most three attempts per invocation, including retries for invalid responses; transient failures use bounded exponential backoff with jitter. A 429 extends a process-wide cooldown using the mock's numeric Retry-After seconds, and waiting workers recheck that cooldown before starting. Requests already in flight can still receive 429s. This is a local client-side throttle, not a guarantee against rate limits or coordination with other processes.
 
 The checker independently revalidates saved JSON against normalized rows, checks page-chain completeness and detects inconsistent totals and repeated product IDs across pages. Its expected search count is the cross product of stored metadata and scheduled days. The existing report rechecks first-page data before including it. A valid empty search is measured; an error, absent first page or failed check is not. A valid first page can support a first-screen metric even when later pages failed, but it does not imply that the full search was collected.
