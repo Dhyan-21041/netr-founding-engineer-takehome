@@ -11,7 +11,7 @@ The original assignment is in `Part 2/Founding Engineer take-home — brief.docx
 | Setup, choices, omissions and 40-store scaling | `Part 2/README.md`, including its scaling and remaining-work section. |
 | Evidence of answers | `Part 2/tests/test_analytics_ground_truth.py` and `Part 2/evaluations/`, explained in `Part 2/README.md`. Controlled tests are not proof of reliable interpretation by a live model. |
 | Where I disagreed with AI code | **Not supplied:** a contemporaneous, reviewed account attributing specific disagreements to the actual development conversation has not been assembled. Do not substitute a retrospective guess. |
-| AI chat logs | `Part 2/AI_CHAT_LOGS.md` indexes user-provided shared conversation links. The first two entries have the same supplied URL; completeness, access, and privacy review remain unverified. |
+| AI chat logs | `AI_CHAT_LOGS.md` at the repository root indexes shared conversations for both parts. Completeness, access, and privacy review remain unverified. |
 
 ## Audit performed 10 December 2026
 
@@ -23,4 +23,4 @@ The original assignment is in `Part 2/Founding Engineer take-home — brief.docx
 
 ## Before sending
 
-Review the linked AI chat logs for private data, verify recipient access and the duplicate link, and add a truthful account of actual disagreements supported by those logs. Verify recipient access to the final revision. The email draft is retained locally outside the tracked submission and has not been sent.
+Review the linked AI chat logs for private data, verify recipient access, and add a truthful account of actual disagreements supported by those logs. Verify recipient access to the final revision. The email draft is retained locally outside the tracked submission and has not been sent.

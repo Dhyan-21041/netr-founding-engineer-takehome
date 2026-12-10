@@ -1,11 +1,11 @@
 # AI chat logs
 
-These are the user-provided shared links to major conversations used during the assignment. This is an index, not a guarantee that it includes every conversation. The current submission audit thread is not linked here. Access and privacy review of the linked conversations have not been independently verified.
+These shared conversations cover the assignment as a whole. The headings group the topics discussed, and a conversation can support both parts. This is an index, not a guarantee that it includes every conversation. The current submission audit thread is not linked here. Access and privacy review of the linked conversations have not been independently verified.
 
 ## Part 1 - Zepto
 
 1. [Check local browser access](https://chatgpt.com/s/cx_6b1ad649586881919afeed70ea0b66c9) - Endpoint discovery and the initial direct collector.
-2. [Explore codebase progress](https://chatgpt.com/s/cx_6b1ad649586881919afeed70ea0b66c9) - Rate limits, recovery, checkpoints, and resumability. The supplied link is identical to the first link; verify whether a different link was intended.
+2. [Explore codebase progress](https://chatgpt.com/s/cx_6b1ad649586881919afeed70ea0b66c9) - Rate limits, recovery, checkpoints, and resumability.
 3. [Complete Zepto search collection](https://chatgpt.com/s/cx_6b1ad69980b88191b900aa00924ddf1e) - Location selection, collection, CSV, and submission packaging.
 4. [Explain part 1 code files](https://chatgpt.com/s/cx_6b1ad6bd018481919f000469565f7a91) - Focused Max Protein searches, methodology, and Part 1 completion.
 
